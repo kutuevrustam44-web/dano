@@ -1,0 +1,4404 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ДАНО · Индивидуальный тур</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  --paper: #fff;
+  --bg: #f4f6fb;
+  --ink: #172440;
+  --mut: #576783;
+  --line: #dce2ed;
+  --blue: #354bd2;
+  --wash: #edf1ff;
+  --green: #006954;
+  --mint: #e1f7ef;
+  --gold: #80500d;
+  --warm: #fff4db;
+  margin: 0;
+  font:
+    16px/1.56 system-ui,
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+body.dark {
+  color-scheme: dark;
+  --paper: #182239;
+  --bg: #101729;
+  --ink: #edf1ff;
+  --mut: #b5c3de;
+  --line: #34405b;
+  --blue: #aab8ff;
+  --wash: #29365b;
+  --green: #6ae4ca;
+  --mint: #123e40;
+  --gold: #ffd08c;
+  --warm: #413323;
+}
+[hidden] {
+  display: none !important;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  max-width: 1550px;
+  margin: auto;
+}
+aside {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 32px 18px;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: auto;
+  z-index: 5;
+}
+.logo,
+.row,
+nav a,
+.flex {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin: 0 10px;
+}
+.logo i {
+  display: flex;
+  gap: 3px;
+  align-items: end;
+  transform: skew(-12deg);
+}
+i b {
+  background: #465be1;
+  width: 7px;
+  height: 15px;
+  border-radius: 2px;
+}
+i b + b {
+  height: 25px;
+}
+i b:last-child {
+  height: 20px;
+  background: #1cb294;
+}
+nav a {
+  font-size: 15px;
+  padding: 12px 14px;
+  margin: 4px 0;
+  border-radius: 11px;
+  text-decoration: none;
+  color: var(--mut);
+  font-weight: 550;
+}
+nav svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+nav a:hover,
+.on {
+  background: var(--wash);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.cap {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-weight: 750;
+}
+.mut,
+.m,
+small,
+label {
+  color: var(--mut);
+  font-size: 14px;
+}
+aside .cap {
+  color: var(--mut);
+  margin: 16px 14px 8px;
+}
+main {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 32px clamp(18px, 4vw, 60px) 90px;
+  min-width: 0;
+}
+section,
+article,
+.card,
+details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+header {
+  background: linear-gradient(112deg, #202f7c, #354ed4);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  padding: 32px 34px;
+  border-radius: 22px;
+  margin-bottom: 24px;
+}
+header svg {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 35%;
+}
+header > div {
+  position: relative;
+  width: 71%;
+}
+header .cap {
+  color: #a7f5e1;
+}
+h1 {
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  margin: 12px 0;
+}
+header p {
+  margin: 0;
+  color: #e3e9ff;
+  font-size: 15px;
+}
+h2,
+h3 {
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin: 10px 0;
+}
+h2 {
+  font-size: 23px;
+}
+h3 {
+  font-size: 19px;
+}
+p {
+  margin: 10px 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 10px 13px;
+  border-radius: 10px;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  font-size: 14px;
+  font-weight: 600;
+}
+button:hover,
+select:hover,
+input:hover {
+  border-color: var(--blue);
+}
+:focus-visible {
+  outline: 3px solid #8199ff;
+  outline-offset: 2px;
+}
+.primary {
+  color: white;
+  background: #4055d7;
+  border-color: transparent;
+}
+.primary:hover {
+  background: #3043b3;
+}
+.flex {
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.grow {
+  flex: 1;
+  min-width: 160px;
+}
+input {
+  width: 100%;
+  accent-color: var(--blue);
+}
+label input {
+  display: block;
+  font-size: 16px;
+  color: var(--ink);
+  margin: 4px 0;
+}
+progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--blue);
+}
+.card,
+.c,
+article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 23px;
+  margin: 14px 0;
+}
+.c {
+  padding: 0 20px 1px;
+}
+.c[open] {
+  padding-bottom: 16px;
+}
+summary {
+  font-weight: 650;
+  padding: 14px 0;
+  color: var(--blue);
+}
+article p {
+  max-width: 85ch;
+  margin: 12px 0 16px;
+}
+.tag,
+.id {
+  font-size: 12px;
+  font-weight: 650;
+  border-radius: 7px;
+  padding: 4px 9px;
+  background: var(--wash);
+  color: var(--blue);
+}
+.id {
+  background: var(--bg);
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+.ok,
+.result,
+.o,
+.trap {
+  color: var(--green);
+  background: var(--mint);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-top: 12px;
+}
+.trap {
+  background: var(--warm);
+  color: var(--gold);
+}
+.result {
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ok {
+  margin: 0;
+  border: 0;
+}
+article details {
+  border-top: 1px solid var(--line);
+}
+article:not(:has(details[open])) summary {
+  padding-bottom: 0;
+}
+li {
+  margin: 8px 0;
+}
+ol,
+ul {
+  padding-left: 24px;
+}
+pre,
+.w {
+  overflow: auto;
+  max-width: 100%;
+}
+pre {
+  background: #111c33;
+  color: #dce9ff;
+  padding: 18px;
+  border-radius: 12px;
+  font: 14px/1.6 monospace;
+  tab-size: 4;
+}
+code {
+  font-size: 0.94em;
+}
+table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+td,
+th {
+  border: 1px solid var(--line);
+  padding: 9px;
+  min-width: 95px;
+  vertical-align: top;
+}
+th {
+  background: var(--wash);
+}
+canvas {
+  width: 100%;
+  max-width: 640px;
+  display: block;
+  margin: auto;
+}
+input[type="range"] {
+  padding: 4px;
+}
+input[type="number"] {
+  width: 85px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 10px;
+}
+.fields label {
+  align-self: end;
+}
+#tabs {
+  margin-bottom: 20px;
+}
+#pages {
+  justify-content: center;
+}
+#timer {
+  font: 600 19px monospace;
+  color: var(--blue);
+}
+.phone {
+  display: none;
+}
+#meter {
+  margin-top: auto;
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+.graphs {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 18px;
+  align-items: center;
+}
+.graphs > * {
+  min-width: 0;
+}
+.graphs canvas {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+@media (max-width: 850px) {
+  .layout {
+    display: block;
+  }
+  aside {
+    height: auto;
+    overflow: visible;
+    padding: 10px 15px;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .phone {
+    display: block;
+  }
+  .logo {
+    margin: 0;
+    font-size: 21px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--paper);
+    padding: 10px 20px;
+    box-shadow: 0 12px 20px #0002;
+    max-height: 80vh;
+    overflow: auto;
+  }
+  nav.show {
+    display: block;
+  }
+  #meter {
+    display: none;
+  }
+  #theme {
+    margin-left: auto;
+  }
+  main {
+    padding-top: 18px;
+  }
+  header {
+    padding: 22px;
+  }
+  .graphs {
+    display: block;
+  }
+  .graphs canvas {
+    max-width: 390px;
+  }
+  .card,
+  article {
+    padding: 16px;
+  }
+  .c {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 570px) {
+  header svg {
+    width: 38%;
+    height: 90px;
+    opacity: 0.38;
+  }
+  header > div {
+    width: 100%;
+  }
+  header .cap {
+    font-size: 10px;
+  }
+  #topic {
+    width: 100%;
+  }
+  body {
+    font-size: 15px;
+  }
+  .logo i {
+    display: none;
+  }
+  #theme {
+    font-size: 12px;
+  }
+  button {
+    padding: 10px;
+  }
+  .tag {
+    max-width: 100%;
+  }
+  .graphs > div {
+    margin-top: 16px;
+  }
+}
+</style>
+<body><div class="layout"><aside><button class="phone" aria-label="Меню" onclick="$('nav').classList.toggle('show')">☰</button><div class="logo"><i><b></b><b></b><b></b></i>ДАНО</div><nav id="nav"></nav><div id="meter"></div><button id="theme"></button></aside>
+<main><header><svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.25" fill="#ffffff55"/></pattern></defs><rect width="300" height="180" fill="url(#grid)"/><path d="M5 156Q77 155 108 99T190 69T300 2V190H5" fill="#a5bbff22"/><path d="M5 156Q77 155 108 99T190 69T300 2" fill="none" stroke="#91ffdc" stroke-width="3"/><g fill="#e1ebff"><circle cx="60" cy="125" r="4"/><circle cx="93" cy="144" r="5"/><circle cx="124" cy="58" r="4"/><circle cx="147" cy="87" r="4"/><circle cx="193" cy="37" r="5"/><circle cx="208" cy="101" r="4"/><circle cx="241" cy="42" r="4"/></g><path d="M108 99V180M190 69V180" stroke="#fff9" stroke-dasharray="4 5"/><g stroke="#caffef" stroke-width="3" fill="#263cad"><circle cx="108" cy="99" r="7"/><circle cx="190" cy="69" r="7"/></g></svg><div><div class="cap">Индивидуальный задачный тур</div><h1 id="title"></h1><p id="subtitle"></p></div></header>
+<p id="warning" hidden class="trap">Браузер ограничил хранилище. Прогресс доступен только до закрытия страницы.</p>
+<section id="bank"><div class="card"><div class="row"><b id="score"></b><span id="amount" class="mut"></span></div><progress id="progress"></progress><div class="flex" style="margin-top:14px"><input class="grow" type="search" id="search" placeholder="Поиск по тексту или номеру" aria-label="Поиск"><select style="max-width:min(100%,340px)" id="topic" aria-label="Тема"></select><select id="status" aria-label="Статус"><option>Все задачи</option><option>Нерешённые</option><option>Решённые</option><option>Из сборников</option></select></div></div><div id="list"></div><div class="flex" id="pages"></div></section>
+
+<section hidden id="calc"><div class="flex" id="tabs"></div><div id="forms"></div></section>
+<script>
+const $ = (id) => document.getElementById(id),
+  v = (id) => +$(id).value,
+  all = (s) => [...document.querySelectorAll(s)],
+  esc = (x) =>
+    String(x)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+function save(k, x) {
+  try {
+    localStorage.setItem("dano3." + k, JSON.stringify(x));
+  } catch {
+    $("warning").hidden = false;
+  }
+}
+function read(k, d) {
+  try {
+    return JSON.parse(localStorage.getItem("dano3." + k)) ?? d;
+  } catch {
+    $("warning").hidden = false;
+    return d;
+  }
+}
+function theme(d) {
+  document.body.classList.toggle("dark", d);
+  $("theme").textContent = d ? "☀ Светлая тема" : "☾ Тёмная тема";
+  save("dark", d);
+}
+$("theme").onclick = () => theme(!document.body.classList.contains("dark"));
+theme(read("dark", matchMedia("(prefers-color-scheme:dark)").matches));
+const sum = (a) => a.reduce((x, y) => x + y, 0),
+  fmt = (x) =>
+    !Number.isFinite(x)
+      ? "не определено"
+      : x !== 0 && Math.abs(x) < 1e-6
+        ? x.toExponential(5)
+        : String(+x.toPrecision(9)),
+  sq = (x) => Math.max(0, x) ** 2 / 2,
+  area = (n, m, s) => (s >= n + m ? n * m : sq(s) - sq(s - n) - sq(s - m) + sq(s - n - m)),
+  prod = (n, m, c) => (c <= 0 ? 0 : c >= n * m ? 1 : (c / (n * m)) * (1 + Math.log((n * m) / c)));
+function check(b, t = "Проверьте диапазон значений.") {
+  if (!b) throw Error(t);
+}
+function num(x) {
+  check(
+    String(x).trim() !== "" && Number.isFinite(+String(x).replace(",", ".")),
+    "Заполните все поля числами.",
+  );
+  return +String(x).replace(",", ".");
+}
+function prob(p) {
+  check(p >= 0 && p <= 1, "Вероятности должны быть от 0 до 1.");
+}
+function nat(n, m = 10000) {
+  check(Number.isInteger(n) && n >= 0 && n <= m, "Нужно целое число от 0 до " + m);
+}
+function Phi(z) {
+  if (z === 0) return 0.5;
+  let t = 1 / (1 + 0.2316419 * Math.abs(z)),
+    p =
+      0.39894228040143 *
+      Math.exp((-z * z) / 2) *
+      t *
+      (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z > 0 ? 1 - p : p;
+}
+function inv(p) {
+  check(p > 0 && p < 1, "Уровень должен лежать строго между 0 и 1.");
+  let l = -40,
+    r = 40;
+  for (let i = 0; i < 80; i++) {
+    let x = (l + r) / 2;
+    if (Phi(x) < p) l = x;
+    else r = x;
+  }
+  return p === 0.5 ? 0 : (l + r) / 2;
+}
+function bin(n, k, p) {
+  if (k < 0 || k > n) return 0;
+  if (p === 0 || p === 1) return +(k === n * p);
+  let a = k * Math.log(p) + (n - k) * Math.log1p(-p);
+  for (let i = 1; i <= Math.min(k, n - k); i++) a += Math.log((n - i + 1) / i);
+  return Math.exp(a);
+}
+function comb(n, k, p) {
+  nat(n, 2000);
+  nat(k, n);
+  prob(p);
+  let a = 1n,
+    f = 1n;
+  for (let i = 1; i <= k; i++) {
+    a *= BigInt(n - i + 1);
+    f *= BigInt(i);
+  }
+  let t = bin(n, k, p),
+    l = t,
+    h = t,
+    u = (n + 1) * p,
+    d = Math.round(u),
+    mode = Math.abs(d - u) < 1e-12 && d >= 1 && d <= n ? [d - 1, d] : [Math.min(n, Math.floor(u))];
+  for (let i = 0; i <= n; i++) {
+    if (i < k) l += bin(n, i, p);
+    if (i > k) h += bin(n, i, p);
+  }
+  return `A(${n},${k}) = ${n}!/(${n}−${k})! = ${a}
+C(${n},${k}) = A/${k}! = ${a / f}
+P(X=${k}) = C(${n},${k}) · ${p}^${k} · ${fmt(1 - p)}^${n - k} = ${fmt(t)}
+P(X≤${k}) = Σᵢ₌₀…${k} Bin(${n},i,${p}) = ${fmt(Math.min(l, 1))}
+P(X≥${k}) = Σᵢ₌${k}…${n} Bin(${n},i,${p}) = ${fmt(Math.min(h, 1))}
+E = ${n} · ${p} = ${fmt(n * p)}     D = ${n} · ${p} · (1−${p}) = ${fmt(n * p * (1 - p))}
+Моды из [${fmt(u - 1)}, ${fmt(u)}] ∩ [0, ${n}] → ${mode.join(" и ")}`;
+}
+function bay(...a) {
+  a.forEach(prob);
+  let t = [],
+    w = [],
+    s = [];
+  for (let i = 0; i < a.length; i += 2) {
+    w.push(a[i]);
+    t.push(a[i] * a[i + 1]);
+    s.push(a[i] + "×" + a[i + 1]);
+  }
+  check(Math.abs(sum(w) - 1) < 1e-9, "Сумма P(Hᵢ) = " + fmt(sum(w)) + ". Нужна единица.");
+  let z = sum(t);
+  return (
+    "P(A) = " +
+    s.join(" + ") +
+    " = " +
+    fmt(z) +
+    "\n" +
+    (z
+      ? t.map((x, i) => `P(H${i + 1}|A) = ${s[i]} / ${fmt(z)} = ${fmt(x / z)}`).join("\n")
+      : "При P(A)=0 условная вероятность не определена.")
+  );
+}
+function geo(n, m, w, s, c) {
+  check(n > 0 && m > 0 && w >= 0, "Стороны должны быть положительными, время ожидания — неотрицательным.");
+  let a = n * m,
+    b = area(n, m, s),
+    d = sq(n - w) - sq(n - w - m) + sq(m - w) - sq(m - w - n);
+  return `X ∈ [0, ${n}], Y ∈ [0, ${m}], S = ${a}. Обозначим g(t) = max(t,0)²/2.
+Встреча |X−Y| ≤ ${w}. Площадь вне полосы = g(${n - w})−g(${n - w - m})+g(${m - w})−g(${m - w - n}) = ${fmt(d)}. P = 1−${fmt(d)}/${a} = ${fmt(1 - d / a)}
+Сумма X+Y < ${s}. [g(${s})−g(${s - n})−g(${s - m})+g(${s - n - m})]/${a} = ${fmt(b)}/${a} = ${fmt(b / a)}
+Произведение XY < ${c}. ${c <= 0 || c >= a ? "Порог вне внутреннего диапазона" : c + "/" + a + " · (1+ln(" + a + "/" + c + "))"} → ${fmt(prod(n, m, c))}
+Палка длины ${n}. Две независимые равномерные точки на ней. Обе области вместе дают 2 · (${n}/2)² / 2. Делим на ${n}² → 0.25.`;
+}
+function disc(x, p, cv) {
+  let parse = (s) => s.split(",").map(num);
+  x = parse(x);
+  p = parse(p);
+  check(x.length === p.length && x.length <= 200, "Нужны два списка одинаковой длины до 200 чисел.");
+  p.forEach(prob);
+  check(Math.abs(sum(p) - 1) < 1e-9, "Сумма вероятностей должна равняться 1.");
+  let m = sum(x.map((a, i) => a * p[i])),
+    m2 = sum(x.map((a, i) => a * a * p[i])),
+    d = sum(x.map((a, i) => (a - m) ** 2 * p[i])),
+    u = [...new Set(x)].sort((a, b) => a - b),
+    a = u[0],
+    r = u.at(-1) - a || 1,
+    F = 0,
+    l = 45,
+    g = cv.getContext("2d"),
+    lines = [];
+  g.clearRect(0, 0, 640, 255);
+  g.font = "15px system-ui";
+  g.fillStyle = "#8090aa";
+  g.strokeStyle = "#8291ae";
+  for (let i = 0; i <= 1; i += 0.5) {
+    let y = 213 - 180 * i;
+    g.fillText(i, 9, y + 5);
+    g.fillRect(40, y, 585, 1);
+  }
+  function dot(X, Y, on) {
+    g.beginPath();
+    g.arc(X, Y, 4, 0, 7);
+    g.stroke();
+    if (on) g.fill();
+  }
+  g.fillStyle = g.strokeStyle = "#5284ed";
+  g.lineWidth = 2.5;
+  u.forEach((v, i) => {
+    let X = u.length === 1 ? 320 : 95 + (465 * (v - a)) / r,
+      Y = 213 - 180 * F;
+    g.fillRect(l, Y, X - l - 4, 2);
+    dot(X, Y, false);
+    F += sum(p.filter((_, j) => x[j] === v));
+    dot(X, 213 - 180 * F, true);
+    l = X;
+    lines.push("F(" + v + ") = " + fmt(F));
+    if (i % Math.ceil(u.length / 7) === 0) g.fillText(fmt(v), X - 7, 243, 65);
+  });
+  g.fillRect(l, 33, 570 - l + 50, 2);
+  return `M = ${x.map((v, i) => v + "×" + p[i]).join(" + ")} = ${fmt(m)}
+E[X²] = ${x.map((v, i) => "(" + v + ")²×" + p[i]).join(" + ")} = ${fmt(m2)}
+D = ${fmt(m2)} − (${fmt(m)})² = ${fmt(d)}   σ = √${fmt(d)} = ${fmt(Math.sqrt(d))}
+F(x) = P(X≤x). Слева от минимума F = 0. Закрашенная точка включена.
+${lines.join(" · ")}`;
+}
+let weights = ["0.1", "0.95", "0.9", "0.1"];
+function form(title, labels, values, fn, raw = false) {
+  let box = document.createElement("div");
+  box.className = "card";
+  $("forms").append(box);
+  box.innerHTML =
+    "<h3>" +
+    title +
+    '</h3><div class="fields">' +
+    labels
+      .split("|")
+      .map(
+        (l, i) => `<label>${l}<input value="${esc(values[i])}" ${raw ? "" : 'inputmode="decimal"'}></label>`,
+      )
+      .join("") +
+    '</div><div class="result" aria-live="polite"></div>' +
+    (raw ? '<canvas width="640" height="255"></canvas>' : "");
+  let out = box.querySelector(".result"),
+    cv = box.querySelector("canvas");
+  box.oninput = () => {
+    try {
+      let a = [...box.querySelectorAll("input")].map((e) => e.value);
+      if (fn === bay) weights = a;
+      out.textContent = raw ? fn(...a, cv) : fn(...a.map(num));
+      out.className = "result";
+      if (cv) cv.hidden = false;
+    } catch (e) {
+      out.textContent = e.message;
+      out.className = "result trap";
+      if (cv) cv.hidden = true;
+    }
+  };
+  box.oninput();
+}
+function calc(i) {
+  all("#tabs button").forEach((b, j) => b.classList.toggle("on", i === j));
+  $("forms").innerHTML = "";
+  let f = form;
+  if (i === 0) f("Независимые испытания", "n ≤ 2000|k|Вероятность p", [10, 3, 0.3], comb);
+  if (i === 1) {
+    $("forms").innerHTML =
+      `<div class="flex"><button onclick="weights.push('0','0.5');calc(1)" ${weights.length >= 10 ? "disabled" : ""}>＋ Гипотеза</button><button onclick="weights.splice(-2);calc(1)" ${weights.length <= 4 ? "disabled" : ""}>− Убрать</button></div>`;
+    f(
+      "Полная группа гипотез",
+      weights.map((_, j) => (j % 2 ? "P(A∣H" + (j + 1) / 2 + ")" : "P(H" + (j / 2 + 1) + ")")).join("|"),
+      weights,
+      bay,
+    );
+    $("forms").querySelector(".fields").style.gridTemplateColumns = "1fr 1fr";
+  }
+  if (i === 2) {
+    f("Независимые равномерные координаты", "N|M|Ожидание w|Сумма s|Произведение c", [7, 3, 2, 6, 5], geo);
+    f(
+      "Ожидание транспорта · пример Васи",
+      "Автобус 1…N|Поезд 1…M|Порог суммы s|Автобус ≥ k",
+      [7, 3, 6, 5],
+      (n, m, s, k) => {
+        nat(n, 100000);
+        nat(m, 100000);
+        check(n * m > 0);
+        let c = 0;
+        for (let j = 1; j <= n; j++) c += Math.min(m, Math.max(0, Math.floor(s - j)));
+        return `P(B≥${k}) = ${Math.min(n, Math.max(0, n - Math.ceil(k) + 1))}/${n} = ${fmt(Math.min(n, Math.max(0, n - Math.ceil(k) + 1)) / n)}
+Целые ожидания. P(B+T≤${s}) = ${c}/${n * m} = ${fmt(c / (n * m))}
+Непрерывные ожидания от нуля. A(s)=g(s)−g(s−N)−g(s−M)+g(s−N−M), g(x)=max(x,0)²/2. P(B+T<${s}) = ${fmt(area(n, m, s))}/${n * m} = ${fmt(area(n, m, s) / (n * m))}. При 7, 3, 6 получается 9/14.`;
+      },
+    );
+  }
+  if (i === 3) {
+    f("Нормальное распределение", "Среднее μ|σ|a|b|Квантиль p", [0, 1, -1, 1, 0.975], (m, d, a, b, p) => {
+      check(d > 0 && a <= b);
+      return `P(${a}<X<${b}) = Φ((${b}−(${m}))/${d}) − Φ((${a}−(${m}))/${d}) ≈ ${fmt(Phi((b - m) / d) - Phi((a - m) / d))}
+Q(${p}) = ${m} + ${d} · ${fmt(inv(p))} ≈ ${fmt(m + d * inv(p))}`;
+    });
+    f("Поток Пуассона", "Среднее λ|k", [2, 3], (a, k) => {
+      nat(k);
+      check(a >= 0);
+      let t = -a,
+        s = Math.exp(t);
+      for (let i = 1; i <= k; i++) {
+        t += Math.log(a / i);
+        s += Math.exp(t);
+      }
+      return `P(X=${k}) = exp(−${a}) · ${a}^${k}/${k}! = ${fmt(Math.exp(t))}\nP(X≤${k}) = Σ P(i), i=0…${k} → ${fmt(s)}`;
+    });
+    f("Показательное распределение", "Интенсивность λ|Время t", [0.1, 5], (a, t) => {
+      check(a > 0 && t >= 0);
+      return `P(X>${t}) = exp(−${a}×${t}) = ${fmt(Math.exp(-a * t))}\nF(${t}) = 1−exp(−${a}×${t}) = ${fmt(-Math.expm1(-a * t))} · E = 1/${a} = ${fmt(1 / a)}`;
+    });
+    f(
+      "Интервал для среднего · известная σ, нормальная выборка",
+      "Среднее|σ|Объём n|Доверие",
+      [50, 10, 100, 0.95],
+      (m, d, n, p) => {
+        check(Number.isSafeInteger(n) && n > 0 && d > 0 && p > 0);
+        let z = inv((1 + p) / 2),
+          h = (z * d) / Math.sqrt(n);
+        return `z = Φ⁻¹((1+${p})/2) ≈ ${fmt(z)}\n${m} ± ${fmt(z)} · ${d}/√${n} → [${fmt(m - h)}; ${fmt(m + h)}]`;
+      },
+    );
+    f("Матрица ошибок", "TP|FP|FN|TN", [64, 16, 8, 112], (a, b, c, d) => {
+      [a, b, c, d].forEach((x) => nat(x, 1e12));
+      return ["Precision", "Recall", "F1", "Accuracy"]
+        .map((l, j) => {
+          let n = [a, a, 2 * a, a + d][j],
+            m = [a + b, a + c, 2 * a + b + c, a + b + c + d][j];
+          return (
+            l +
+            " = " +
+            ["TP/(TP+FP)", "TP/(TP+FN)", "2TP/(2TP+FP+FN)", "(TP+TN)/N"][j] +
+            " = " +
+            n +
+            "/" +
+            m +
+            " → " +
+            fmt(n / m)
+          );
+        })
+        .join("\n");
+    });
+  }
+  if (i === 4)
+    f(
+      "Разделяйте числа запятыми, дробную часть пишите через точку",
+      "Значения X|Вероятности P",
+      ["-1,0,1,2", "0.1,0.2,0.3,0.4"],
+      disc,
+      true,
+    );
+}
+$("tabs").innerHTML = ["Комбинаторика и Бернулли", "Байес", "Геометрия", "Статистика и ML", "Дискретная СВ"]
+  .map((s, i) => `<button onclick="calc(${i})">${s}</button>`)
+  .join("");
+calc(0);
+</script>
+
+
+<section hidden id="theory"><input type="search" placeholder="Поиск по разделу" oninput="lookup(this)"><h2>Теория</h2>
+
+<details class="c"><summary>Вероятность: базовые формулы</summary><ul>
+<li>Классика: P(A)=m/n. Условная: P(A|B)=P(AB)/P(B).</li>
+<li>Полная вероятность: P(A)=ΣP(A|Hᵢ)P(Hᵢ). <b>Байес</b>: P(H|A)=P(A|H)P(H)/P(A).</li>
+<li>Независимость: P(AB)=P(A)P(B). Хотя бы одно: 1−∏(1−pᵢ).</li>
+<li>Геометрическая вероятность = отношение длин/площадей (когда «без интегралов» — рисуйте прямоугольник и считайте площадь фигуры).</li>
+<li>Комбинаторика: перестановки n!, размещения A(n,k)=n!/(n−k)!, сочетания C(n,k)=n!/(k!(n−k)!).</li>
+<li>Биномиальное: P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ, E=np, D=np(1−p). Геометрическое (до 1-го успеха): E=1/p.</li>
+<li>Свойства: E[X] = Σ P(X≥i) для X∈{1,2,…}; D=E[X²]−(E[X])²; Var(aX+b)=a²Var(X); E[X+Y]=E[X]+E[Y] всегда; Var(X+Y)=Var X+Var Y при нулевой ковариации, в частности при независимости. В общем случае добавьте 2Cov(X,Y).</li></ul></details>
+
+<details class="c"><summary>Распределения: когда какое</summary><div class="w"><table><tr><th>Распределение</th><th>Когда</th><th>Форма</th></tr>
+<tr><td>Нормальное</td><td>сумма многих малых вкладов, рост, ошибки</td><td>симметричный колокол, mean=median=mode</td></tr>
+<tr><td>Равномерное</td><td>«равновероятно в промежутке»</td><td>плоский прямоугольник</td></tr>
+<tr><td>Экспоненциальное</td><td>время ожидания, без памяти</td><td>убывает, правый хвост</td></tr>
+<tr><td>Лог-нормальное</td><td>зарплаты, цены, размеры</td><td>правая асимметрия, mean &gt; median &gt; mode</td></tr>
+<tr><td>Пуассона</td><td>число редких событий за период</td><td>E=D=λ</td></tr>
+<tr><td>Бернулли/Биномиальное</td><td>успех/неуспех, n испытаний</td><td>дискретное</td></tr></table></div>
+<p class="m">Асимметрия вправо (длинный правый хвост): часто mode &lt; median &lt; mean. Влево — наоборот. Среднее «тянется» к хвосту. Куртозис — «тяжесть» хвостов/острота пика, энтропия — «размазанность» распределения.</p></details>
+
+<details class="c"><summary>Проверка гипотез и корреляция</summary><ul>
+<li>H₀ — «эффекта нет». <b>p-value</b> — вероятность получить такие или более экстремальные данные, если H₀ верна. p&lt;0.05 → отвергаем H₀. Это не вероятность, что H₀ верна.</li>
+<li>Ошибка I рода — отвергли верную H₀ (уровень α), II рода — не отвергли ложную.</li>
+<li>Корреляция Пирсона r∈[−1;1] — только <i>линейная</i> связь, чувствительна к выбросам. Спирмен — монотонная, по рангам. Корреляция ≠ причинность.</li>
+<li>Значимость r: <code>scipy.stats.pearsonr(x,y)</code> даёт r и p-value. Большая выборка → значим даже r=0.05; смотрите и на размер эффекта.</li>
+<li>Тесты: t-тест (средние двух групп) <code>ttest_ind</code>; χ² (категории) <code>chi2_contingency</code>; Манна–Уитни (без нормальности) <code>mannwhitneyu</code>; ANOVA <code>f_oneway</code>; нормальность <code>shapiro</code>.</li>
+<li>Доверительный интервал 95 % ≈ x̄ ± 1.96·s/√n.</li></ul></details>
+
+<details class="c"><summary>Регрессия: что нужно уметь объяснять</summary><ul>
+<li>Y=β₀+β₁X₁+…+ε. βⱼ — изменение Y при росте Xⱼ на 1, <b>при прочих равных</b>. β₀ — значение Y при всех X=0 (может не иметь смысла).</li>
+<li>t=β̂/se(β̂), p-value для H₀: β=0. F-тест — значимость модели целиком.</li>
+<li>R²=1−RSS/TSS — доля объяснённой дисперсии. <b>При добавлении любой переменной R² не убывает</b> (даже случайной) → смотрите Adjusted R², AIC/BIC, тест на отложенной выборке. Это ответ на «100 случайных колонок»: на обучении R² не уменьшится на тех же строках. Возможна подгонка к шуму. Рост скорректированного R² и улучшение на новых данных не гарантированы.</li>
+<li><b>Смещение пропущенной переменной (OVB)</b>: β₁ в короткой модели = β₁ + β₂·δ, где δ — наклон регрессии пропущенной Z на X. Когда добавили landmarks_n и β₁ изменился — проверьте частную связь map_quality и landmarks_n на одной выборке. Возможны мультиколлинеарность, смешение или посредничество. Для выбора причинной трактовки нужны дополнительные предпосылки.</li>
+<li>Стандартизация X (z-score): наклоны <b>меняются</b> (теперь «на 1 σ»), β₀ = среднее Y (OLS проходит через средние), <b>t и p для наклонов, а также R² не меняются</b> — линейное преобразование не меняет качество подгонки. Динамика знаков/относительных изменений сохраняется.</li>
+<li>Парадокс Симпсона: тренд внутри групп один, а в объединённой выборке — обратный из‑за различий групп по среднему уровню X и Y (скрытая групповая переменная). Лечение — включить группу как фактор: <code>Y ~ X + group</code>.</li>
+<li>Мультиколлинеарность: большие se, нестабильные знаки; VIF&gt;5–10.</li></ul></details>
+
+<h2>Графики: что на них смотреть</h2>
+
+<details class="c"><summary>Таблица «график → что значит»</summary><div class="w"><table><tr><th>График</th><th>Показывает</th><th>Что искать / как читать</th></tr>
+<tr><td>Гистограмма <code>histplot</code></td><td>распределение одной переменной</td><td>форма, асимметрия, мультимодальность (несколько групп), выбросы, обрезание на границе</td></tr>
+<tr><td>KDE <code>kdeplot</code></td><td>сглаженная плотность</td><td>сравнение групп; зависит от bw — не «додумывайте» бугры</td></tr>
+<tr><td>Boxplot</td><td>медиана, Q1–Q3, «усы» 1.5·IQR, выбросы</td><td>смещение медианы внутри ящика = асимметрия; точки за усами = выбросы</td></tr>
+<tr><td>Violin</td><td>boxplot + плотность</td><td>две «горбины» = смесь групп</td></tr>
+<tr><td>Scatter / regplot</td><td>связь двух количественных</td><td>направление, форма (линейная/кривая), разброс (гетероскедастичность «воронка»), кластеры, выбросы</td></tr>
+<tr><td>Heatmap корреляций</td><td>матрица r</td><td>пары с |r|&gt;0.7 = риск мультиколлинеарности; корреляция с целевой = кандидаты в признаки</td></tr>
+<tr><td>Pairplot</td><td>все пары + распределения</td><td>быстрый обзор; нелинейности, которые r не видит</td></tr>
+<tr><td>Barplot (mean ± CI)</td><td>среднее по категориям</td><td>пересекаются ли доверительные интервалы; начало оси с 0!</td></tr>
+<tr><td>Countplot</td><td>частоты категорий</td><td>дисбаланс классов</td></tr>
+<tr><td>Line plot</td><td>динамика по времени</td><td>тренд, сезонность, структурные сдвиги</td></tr>
+<tr><td>ECDF</td><td>функция распределения</td><td>медиана = где F=0.5; сравнение групп по сдвигу кривых</td></tr>
+<tr><td>QQ-plot</td><td>сравнение с нормальным</td><td>точки на прямой = нормально; S-образно = тяжёлые хвосты; изгиб = асимметрия</td></tr>
+<tr><td>Residuals vs fitted</td><td>диагностика регрессии</td><td>случайное облако = ок; кривая = нелинейность; воронка = гетероскедастичность</td></tr>
+<tr><td>Scatter с цветом/размером (bubble)</td><td>3–4 переменные сразу</td><td>карта городов с ценой цветом (задача про Валинор)</td></tr></table></div></details>
+
+<details class="c"><summary>Форма распределения → статистика (задача про сокровищницу)</summary><p>Правый хвост, типичная картина для одновершинного распределения: <b>среднее правее медианы и моды</b>. Левый хвост — наоборот. Вертикальная пунктирная линия, лежащая в сторону хвоста от пика, — это среднее (или медиана; среднее находится ещё дальше в хвосте). Сравнивайте положение линии относительно вершины: чем толще хвост и сильнее сдвиг линии от моды, тем больше асимметрия. Это эвристика, величину асимметрии лучше проверить численно. Линия точно на вершине симметричного колокола — среднее=медиана=мода.</p></details>
+
+<h2>Геометрическая вероятность</h2>
+
+<details class="c"><summary>Алгоритм решения (4 шага)</summary><ol><li><b>Выбрать случайные величины</b> (x, y — времена, длины, координаты) и убедиться, что они равномерно и независимо распределены.</li><li><b>Нарисовать полную область Ω</b> (отрезок, квадрат, прямоугольник, круг).</li><li><b>Перевести событие в неравенство</b> (|x−y|≤w, x+y&lt;s, xy&lt;c) и заштриховать область A.</li><li><b>P = S(A)/S(Ω)</b>. Площадь — прямоугольники, треугольники, трапеции (без интегралов); для кривых (xy=c) нужен интеграл. Проверьте ответ симуляцией.</li></ol><p class="m">Для разных равномерных величин: х ∈ [0,N], y ∈ [0,M] — область прямоугольник N×M. Для «возьмите наудачу в круге» — равномерно по площади, не по радиусу.</p></details>
+
+<details class="c"><summary>Метрики: когда какая</summary><div class="w"><table><tr><th>Метрика</th><th>Смысл</th><th>Когда / подвох</th></tr>
+<tr><td>MAE</td><td>средняя |ошибка| в единицах Y</td><td>устойчива к выбросам</td></tr>
+<tr><td>RMSE</td><td>√среднего квадрата ошибки</td><td>сильнее штрафует большие промахи</td></tr>
+<tr><td>R²</td><td>доля объяснённой дисперсии</td><td>на тесте может быть &lt;0; на обучении не убывает при добавлении шума</td></tr>
+<tr><td>MAPE / RMSLE</td><td>относительная ошибка / ошибка в логарифмах</td><td>MAPE ломается при y≈0; RMSLE для правосторонних целей (цены, урожай)</td></tr>
+<tr><td>Accuracy</td><td>доля верных</td><td>бесполезна при дисбалансе (95 % нулей → 0.95 «из воздуха»)</td></tr>
+<tr><td>Precision</td><td>TP/(TP+FP): среди «да» — сколько верных</td><td>важна, когда ложная тревога дорога</td></tr>
+<tr><td>Recall</td><td>TP/(TP+FN): сколько найдено из настоящих</td><td>важен, когда пропуск дорог (болезнь, фрод)</td></tr>
+<tr><td>F1 / macro-F1</td><td>гармоническое среднее P и R / среднее по классам</td><td>macro — когда классы важны одинаково</td></tr>
+<tr><td>ROC-AUC</td><td>P(скор положительного &gt; скор отрицательного) + ½P(равны)</td><td>не зависит от порога; при сильном дисбалансе смотрите PR-AUC</td></tr></table></div></details>
+
+<details class="c"><summary>Визуализация: парадокс Симпсона</summary><p>Наклон внутри групп <input id="sl" type="range" min="0.2" max="1.5" step="0.1" value="0.8" oninput="c3()"> сдвиг групп <input id="gp" type="range" min="0" max="12" step="0.5" value="7" oninput="c3()"> шум <input id="nz" type="range" min="0.1" max="2" step="0.1" value="0.6" oninput="c3()"></p><canvas id="cv1" width="640" height="300"></canvas><div class="o" id="o3"></div><p class="m">Синяя и оранжевая линии — тренды внутри групп, красная — общий. Двигайте «сдвиг»: общий наклон меняет знак.</p></details>
+
+<details class="c"><summary>Визуализация: асимметрия → мода, медиана, среднее</summary><p>Степень хвоста σ <input id="sg" type="range" min="0.05" max="1.2" step="0.05" value="0.6" oninput="c4()"></p><canvas id="cv2" width="640" height="260"></canvas><p class="m">Чем тяжелее правый хвост, тем дальше среднее от моды: мода &lt; медиана &lt; среднее. Для левого хвоста порядок зеркальный.</p></details>
+<h2>Формулы к главам</h2><p class="mut">В главе 6 сохранено соглашение F(x)=P(X&lt;x). Для ступенчатого графика калькулятор использует P(X≤x). Разница в точке x равна P(X=x). В главе 7 табличная Φ означает площадь от нуля, в калькуляторе Φ — площадь от −∞.</p>
+<details class="c"><summary>Гл. 4 (полная вероятность, Байес, схемы)</summary><p><b>Алгоритм:</b> 1) выпишите гипотезы Hᵢ (полная группа) и их P(Hᵢ); 2) для наблюдаемого события A найдите P(A|Hᵢ); 3) P(A)=ΣP(Hᵢ)P(A|Hᵢ); 4) Байес: P(Hₖ|A)=P(Hₖ)P(A|Hₖ)/P(A). Если говорят «известно, что … произошло» — это условная вероятность.</p></details>
+<details class="c"><summary>Гл. 5 (бернуллиевская схема), условия подробно</summary><p><b>Формулы:</b> P(n,k)=C(n,k)pᵏqⁿ⁻ᵏ; наивероятнейшее m: np−q ≤ m ≤ np+p; Муавр–Лаплас (npq большое): P(k₁≤k≤k₂)≈Φ((k₂−np)/√npq)−Φ((k₁−np)/√npq); Пуассон (p мало, a=np): aᵏe⁻ᵃ/k!. «Хотя бы один» = 1−P(0).</p></details>
+<details class="c"><summary>Гл. 6 (случайные величины, закон распределения, характеристики)</summary><p><b>Формулы:</b> дискретная: M=Σxᵢpᵢ, D=Σxᵢ²pᵢ−M², F(x)=Σ_{xᵢ&lt;x}pᵢ. Непрерывная: ∫f=1, M=∫xf, D=∫x²f−M², F=∫f. Равномерное U[a,b]: M=(a+b)/2, D=(b−a)²/12. Два значения x₁,x₂: D=p₁p₂(x₂−x₁)².</p></details>
+<details class="c"><summary>Гл. 7 (типовые законы распределения)</summary><p><b>Формулы:</b> геометрическое (до первого успеха): P(X=k)=qᵏ⁻¹p, M=1/p, D=q/p². Биномиальное: M=np, D=npq. Пуассон: P(k)=aᵏe⁻ᵃ/k!, M=D=a=np. Равномерное [a,b]: M=(a+b)/2, D=(b−a)²/12. Показательное: F=1−e⁻λᵗ, M=1/λ, D=1/λ². Нормальное: P(a&lt;X&lt;b)=Φ((b−m)/σ)−Φ((a−m)/σ), Φ — функция Лапласа (нечётная, Φ(∞)=0,5).</p></details>
+<details class="c"><summary>Гл. 8 (функция одного случайного аргумента)</summary><p><b>Метод:</b> Y=φ(X). 1) Найти обратные функции x=ψⱼ(y). 2) g(y)=Σ f(ψⱼ(y))·|ψⱼ′(y)|. 3) Не забыть область значений Y. Для M, D плотность Y часто не нужна: M[φ(X)]=∫φ(x)f(x)dx. Проверка: ∫g=1. Для немонотонной φ удобно считать F_Y(y)=P(φ(X)&lt;y).</p></details></section>
+
+<section hidden id="python"><input type="search" placeholder="Поиск по разделу" oninput="lookup(this)"><h2>Код (копируйте кнопкой)</h2>
+
+<details class="c"><summary>Импорты и загрузка</summary><pre><code>import pandas as pd, numpy as np, matplotlib.pyplot as plt, seaborn as sns
+import statsmodels.api as sm, statsmodels.formula.api as smf
+from scipy import stats
+sns.set_theme(style="whitegrid"); plt.rcParams["figure.figsize"]=(8,5)
+df = pd.read_excel("file.xlsx", sheet_name=0)   # или read_csv
+df.info(); df.describe(include="all"); df.isna().sum()</code></pre></details>
+
+<details class="c"><summary>Pandas: самое нужное</summary><pre><code>df[df.age>=40]                      # фильтр
+df.query("gender==1 and age>=40")
+df.groupby("educ")["wage"].agg(["mean","median","count"]).reset_index()
+df.merge(hh[["ccid_h","cc_nfm"]], on="ccid_h", how="left")
+df.replace([99999997,99999998,99999999], np.nan).dropna(subset=["wage"])  # коды «затрудняюсь/отказ/нет ответа» RLMS
+df["educ_txt"]=df.educ.map({1:"...",2:"..."})   # расшифровка из описания базы
+(df-df.mean())/df.std()             # z-score; или StandardScaler
+df.sort_values("wage",ascending=False).head(1)
+df.corr(numeric_only=True)
+pd.crosstab(df.a, df.b)</code></pre></details>
+
+<details class="c"><summary>Графики seaborn / matplotlib</summary><pre><code>sns.histplot(df.wage, bins=40, kde=True); plt.title("Распределение зарплаты"); plt.xlabel("Зарплата, руб."); plt.show()
+sns.boxplot(data=df, x="educ_txt", y="wage"); plt.xticks(rotation=30, ha="right")
+sns.barplot(data=df, x="educ_txt", y="wage", estimator="mean", errorbar=("ci",95))
+sns.regplot(data=df, x="x", y="y", scatter_kws={"alpha":.4})
+sns.scatterplot(data=cities, x="x", y="y", hue="avg_price", size="avg_price", palette="viridis")
+sns.heatmap(df.corr(numeric_only=True), annot=True, fmt=".2f", cmap="coolwarm", center=0)
+sns.pairplot(df)
+sns.ecdfplot(data=df, x="wage", hue="gender")
+sns.countplot(data=df, x="cc_nfm")
+sm.qqplot(res, line="45"); 
+plt.tight_layout(); plt.savefig("fig.png", dpi=150)</code></pre></details>
+
+<details class="c"><summary>Регрессия: 3 модели, стандартизация, 100 случайных колонок</summary><pre><code>m1=smf.ols("route_rating ~ map_quality", df).fit()
+m2=smf.ols("route_rating ~ map_quality + landmarks_n", df).fit()
+m3=smf.ols("route_rating ~ map_quality + landmarks_n + rent_cost", df).fit()
+for m in (m1,m2,m3): print(m.summary()); print(m.params, m.tvalues, m.pvalues, m.rsquared, m.rsquared_adj)
+# стандартизация только X
+d=df.copy(); X=["map_quality","landmarks_n","rent_cost"]
+d[X]=(d[X]-d[X].mean())/d[X].std()
+# те же формулы на d ...
+# 100 случайных колонок
+rng=np.random.default_rng(42)
+noise=pd.DataFrame(rng.normal(size=(len(df),100)),columns=[f"n{i}" for i in range(100)])
+D=pd.concat([df,noise],axis=1)
+big=smf.ols("route_rating ~ "+"+".join(X+list(noise.columns)),D).fit()
+print(big.rsquared, big.rsquared_adj, big.aic, m3.aic)
+# VIF
+from statsmodels.stats.outliers_influence import variance_inflation_factor as vif
+Xm=sm.add_constant(df[X]); [vif(Xm.values,i) for i in range(1,Xm.shape[1])]
+# Симпсон: фактор группы
+smf.ols("Y ~ X + C(group)", df).fit().summary()</code></pre></details>
+
+<details class="c"><summary>Тесты, корреляции, расстояния</summary><pre><code>r,p=stats.pearsonr(df.wage, df.cc_nfm); rho,p2=stats.spearmanr(df.wage, df.cc_nfm)
+stats.ttest_ind(a,b,equal_var=False); stats.mannwhitneyu(a,b); stats.shapiro(x)
+stats.chi2_contingency(pd.crosstab(df.a,df.b))
+# расстояние от «Старого города» до остальных
+o=cities.loc[cities.city_name=="Старый город",["x","y"]].iloc[0]
+cities["dist"]=np.hypot(cities.x-o.x, cities.y-o.y)
+# среднее по городам + корреляция
+price=apts.groupby("city_id").price.mean().rename("avg_price")
+c=cities.merge(price,on="city_id"); c=c[c.city_name!="Старый город"]
+c.dist.corr(c.avg_price); c[c.x<0].dist.corr(c[c.x<0].avg_price)
+# фонтаны: полезность
+def mean_util(F):  # F — список (x,y)
+    d=np.min([np.hypot(h.x-fx,h.y-fy) for fx,fy in F],axis=0); return (10/(2+d)).mean()
+# голосование: U по схемам -> argmax (при равенстве — схема с меньшим числом фонтанов)
+# прибыль: sum(20/(2+d)) - 1500*число_фонтанов</code></pre></details>
+
+<h2>Теория на Python (проверка руками и симуляцией)</h2>
+
+<details class="c"><summary>Монте-Карло, Байес, ЦПТ, bootstrap, перестановочный тест</summary><pre><code># ---------- Подготовка ----------
+import numpy as np, pandas as pd, seaborn as sns, statsmodels.api as sm
+rng=np.random.default_rng(0)          # генератор случайных чисел с фиксированным seed — результат воспроизводим
+n=10**6                               # число симуляций: больше → точнее оценка (ошибка ~ 1/sqrt(n))
+
+# ---------- 1. Монте-Карло: проверяем аналитический ответ ----------
+B=rng.uniform(0,7,n); T=rng.uniform(0,3,n)   # время ожидания автобуса и поезда
+print((B+T&lt;6).mean())                        # доля исходов с B+T&lt;6 ≈ вероятность → ≈ 9/14 = 0.643
+
+# ---------- 2. Формула Байеса ----------
+def bayes(prior,tpr,fpr):
+    # знаменатель — полная вероятность сигнала: P(сигнал)=prior*tpr+(1-prior)*fpr
+    return prior*tpr/(prior*tpr+(1-prior)*fpr)
+bayes(.1,.95,.1)                      # 0.486: даже точный тест при редком событии даёт много ложных срабатываний
+
+# ---------- 3. E[X] = ΣP(X≥i) ----------
+x=np.array([1,2,4,5]); p=np.array([.1,.2,.3,.4])   # значения и их вероятности
+(x*p).sum()                                          # определение: ΣxP(x)
+sum(p[x&gt;=i].sum() for i in range(1,6))               # через «хвосты» — должно совпасть
+
+# ---------- 4. ЦПТ ----------
+# 10000 выборок по 50 экспоненциальных величин; средние по строкам похожи на нормальное распределение
+sns.histplot(rng.exponential(1,(10000,50)).mean(1),kde=True)
+
+# ---------- 5. Bootstrap: доверительный интервал без формул ----------
+def boot(a,B=5000):
+    # B раз берём выборку с возвращением того же размера и считаем среднее; 2.5% и 97.5% квантили = 95% ДИ
+    return np.percentile([rng.choice(a,len(a)).mean() for _ in range(B)],[2.5,97.5])
+
+# ---------- 6. Перестановочный тест ----------
+def perm(a,b,B=10000):
+    z=np.r_[a,b]; d=abs(a.mean()-b.mean()); s=[]   # z — все данные вместе; d — наблюдаемая разница средних
+    for _ in range(B):
+        q=rng.permutation(z)                        # H0: группы неразличимы → метки можно перемешать
+        s.append(abs(q[:len(a)].mean()-q[len(a):].mean()))
+    return (np.array(s)&gt;=d).mean()                  # p-value: доля перестановок не мягче наблюдаемой
+
+# ---------- 7. R² растёт от шума, adj. R² — нет ----------
+n=200; x=rng.normal(size=n); y=2*x+rng.normal(size=n)   # истинная связь только с x
+for k in (0,10,50,100):                                  # k — число бесполезных шумовых колонок
+    m=sm.OLS(y,sm.add_constant(np.c_[x,rng.normal(size=(n,k))])).fit()
+    print(k,m.rsquared,m.rsquared_adj)                   # R² растёт всегда; adj. R² штрафует за лишние признаки
+
+# ---------- 8. Пропущенная переменная (OVB) ----------
+z=.7*x+rng.normal(size=n)                  # z коррелирует с x
+y=x+2*z+rng.normal(size=n)                 # а на y влияют и x, и z
+# короткая модель даст β₁ ≈ 1+2·0.7=2.4 (смещение), полная — ≈1
+print(sm.OLS(y,sm.add_constant(x)).fit().params, sm.OLS(y,sm.add_constant(np.c_[x,z])).fit().params)</code></pre></details>
+
+<h2>Мини-руководство: pandas, numpy, scipy</h2>
+
+<details class="c"><summary>Pandas за 2 минуты</summary><pre><code>df.shape; df.dtypes; df.head(); df.nunique(); df.value_counts("col", normalize=True)   # размер, типы, первые строки, число уникальных, доли категорий
+df["c"]=pd.to_numeric(df["c"], errors="coerce")          # строки → числа, мусор → NaN
+df["grp"]=pd.cut(df.age,[0,30,45,60,120],labels=["&lt;30","30-45","45-60","60+"])
+df.pivot_table(index="educ",columns="gender",values="wage",aggfunc="mean")
+df.groupby("g").agg(m=("wage","mean"),n=("wage","size")); df.assign(lw=np.log(df.wage))
+df.merge(o,on="id",how="inner"); pd.concat([a,b]); df.drop_duplicates(); df.fillna(0)
+df.sort_values("w",ascending=False).head(10); df.rename(columns={"a":"b"}); df["c"].clip(0,100)</code></pre></details>
+
+<details class="c"><summary>scipy.stats: распределения и тесты</summary><pre><code>from scipy import stats
+stats.norm(0,1).cdf(1.96); stats.norm.ppf(.975)           # P(X≤x), квантиль
+stats.binom(10,.3).pmf(3); stats.binom(10,.3).cdf(3)      # P(=3), P(≤3)
+stats.poisson(2).pmf(0); stats.expon(scale=1/2).cdf(1); stats.uniform(0,7).cdf(5)
+stats.t.interval(.95,len(a)-1,a.mean(),stats.sem(a))      # ДИ среднего
+stats.ttest_ind(a,b,equal_var=False); stats.ttest_1samp(a,0); stats.pearsonr(x,y)
+stats.skew(a); stats.kurtosis(a); stats.entropy(p)         # асимметрия, куртозис, энтропия
+stats.ks_2samp(a,b); stats.linregress(x,y)               # linregress: наклон, r, p, se</code></pre></details>
+
+<h2>Анализ данных на искусственных значениях + метрики</h2>
+
+<details class="c"><summary>Сгенерировать данные, посмотреть, обучить, оценить</summary><pre><code>import numpy as np, pandas as pd, seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn import metrics as M
+rng=np.random.default_rng(1); n=500
+df=pd.DataFrame({"age":rng.integers(18,65,n),"educ":rng.choice(["school","bachelor","master"],n,p=[.4,.4,.2]),"gender":rng.choice(["m","f"],n)})
+df["exp"]=(df.age-22).clip(0)+rng.normal(0,2,n)
+df["wage"]=np.exp(10+.015*df.exp+df.educ.map({"school":0,"bachelor":.25,"master":.45})+rng.normal(0,.3,n))
+df["buy"]=(rng.random(n)&lt;1/(1+np.exp(-(np.log(df.wage)-10.4)*3))).astype(int)
+# EDA: форма распределения и сравнение групп
+sns.histplot(df.wage,kde=True); sns.boxplot(data=df,x="educ",y="wage"); df.groupby("educ").wage.agg(["mean","median"])
+# признаки: категории → 0/1 (drop_first убирает лишний столбец, чтобы не было мультиколлинеарности)
+X=pd.get_dummies(df[["age","exp","educ","gender"]],drop_first=True).astype(float)
+Xtr,Xte,ytr,yte=train_test_split(X,np.log(df.wage),test_size=.3,random_state=0)
+p=LinearRegression().fit(Xtr,ytr).predict(Xte)   # учим на train, предсказываем на test
+print(M.mean_absolute_error(yte,p), M.mean_squared_error(yte,p)**.5, M.r2_score(yte,p))
+Xc=X.assign(lw=np.log(df.wage)); Xa,Xb,ya,yb=train_test_split(Xc,df.buy,stratify=df.buy,random_state=0)
+# вероятности класса 1; порог 0.5 даёт жёсткие метки
+pr=LogisticRegression(max_iter=1000).fit(Xa,ya).predict_proba(Xb)[:,1]; pd_=pr&gt;.5
+# матрица ошибок, precision, recall, F1 (по порогу), ROC-AUC (по вероятностям)
+print(M.confusion_matrix(yb,pd_), M.precision_score(yb,pd_), M.recall_score(yb,pd_), M.f1_score(yb,pd_), M.roc_auc_score(yb,pr))</code></pre></details>
+
+<details class="c"><summary>Python: симуляция для проверки любой геометрической задачи</summary><pre><code>import numpy as np
+rng=np.random.default_rng(0); n=2_000_000
+x=rng.uniform(0,1,n); y=rng.uniform(0,1,n)          # точка равномерно в единичном квадрате
+print((np.abs(x-y)&lt;=1/3).mean())                    # встреча (w=20 мин из 60) → ≈ 5/9
+a,b,c=np.minimum(x,y),np.abs(x-y),1-np.maximum(x,y)  # три части палки
+print(((a&lt;.5)&amp;(b&lt;.5)&amp;(c&lt;.5)).mean())                # треугольник → ≈ 0.25
+print((x*y&lt;0.25).mean())                           # ≈ 0.25*(1-ln 0.25)=0.5966
+B=7*x; T=3*y                                        # масштабируем квадрат в прямоугольник 7×3
+print((B+T&lt;6).mean())                              # ≈ 9/14
+# Бюффон: l=1, d=2
+y0=rng.uniform(0,1,n); phi=rng.uniform(0,np.pi/2,n)
+print((y0&lt;=0.5*np.sin(phi)).mean(), 2*1/(np.pi*2))  # оба ≈ 0.318</code></pre></details>
+</section>
+<script>
+function rg(a) {
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function nm(r) {
+  return Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.2832 * r());
+}
+function ols(P) {
+  const n = P.length,
+    mx = P.reduce((a, p) => a + p[0], 0) / n,
+    my = P.reduce((a, p) => a + p[1], 0) / n;
+  let sxy = 0,
+    sxx = 0;
+  P.forEach((p) => {
+    sxy += (p[0] - mx) * (p[1] - my);
+    sxx += (p[0] - mx) ** 2;
+  });
+  const b = sxy / sxx;
+  return [my - b * mx, b];
+}
+function c3() {
+  const b = v("sl"),
+    gap = v("gp"),
+    nz = v("nz"),
+    r = rg(7),
+    G = [[], []];
+  for (let i = 0; i < 50; i++) {
+    const x = r() * 5;
+    G[0].push([x, b * x + gap + nz * nm(r)]);
+    const y = 4 + r() * 5;
+    G[1].push([y, b * (y - 4) + nz * nm(r)]);
+  }
+  const L = [ols(G[0]), ols(G[1]), ols(G[0].concat(G[1]))],
+    cv = $("cv1"),
+    x = cv.getContext("2d"),
+    W = cv.width,
+    H = cv.height,
+    A = G.flat(),
+    xs = A.map((p) => p[0]),
+    ys = A.map((p) => p[1]),
+    x0 = Math.min(...xs),
+    x1 = Math.max(...xs),
+    y0 = Math.min(...ys),
+    y1 = Math.max(...ys),
+    X = (a) => 20 + ((a - x0) / (x1 - x0)) * (W - 40),
+    Y = (a) => H - 20 - ((a - y0) / (y1 - y0)) * (H - 40);
+  x.clearRect(0, 0, W, H);
+  const C = ["#2b7de9", "#f08c00"];
+  G.forEach((P, i) => {
+    x.fillStyle = C[i];
+    P.forEach((p) => {
+      x.beginPath();
+      x.arc(X(p[0]), Y(p[1]), 3, 0, 7);
+      x.fill();
+    });
+  });
+  [
+    [L[0], 0, 5, C[0]],
+    [L[1], 4, 9, C[1]],
+    [L[2], x0, x1, "#d22"],
+  ].forEach(([l, a, e, c]) => {
+    x.strokeStyle = c;
+    x.lineWidth = 2;
+    x.beginPath();
+    x.moveTo(X(a), Y(l[0] + l[1] * a));
+    x.lineTo(X(e), Y(l[0] + l[1] * e));
+    x.stroke();
+  });
+  $("o3").innerHTML =
+    `наклон группы 1: <b>${L[0][1].toFixed(2)}</b> · группы 2: <b>${L[1][1].toFixed(2)}</b> · общий: <b>${L[2][1].toFixed(2)}</b>${L[2][1] < 0 ? " — знак перевернулся (Симпсон)" : ""}`;
+}
+function c4() {
+  const sg = v("sg"),
+    r = rg(3),
+    d = [];
+  for (let i = 0; i < 5000; i++) d.push(Math.exp(sg * nm(r)));
+  d.sort((a, b) => a - b);
+  const mean = d.reduce((a, b) => a + b) / 5000,
+    med = d[2500],
+    cv = $("cv2"),
+    x = cv.getContext("2d"),
+    W = cv.width,
+    H = cv.height,
+    hi = d[4900],
+    nb = 40,
+    h = Array(nb).fill(0);
+  d.slice(0, 4900).forEach((a) => h[Math.min(nb - 1, Math.floor((a / hi) * nb))]++);
+  const m = Math.max(...h),
+    X = (a) => Math.min(W - 5, 10 + (a / hi) * (W - 20));
+  x.clearRect(0, 0, W, H);
+  x.fillStyle = "#8899aa";
+  h.forEach((c, i) =>
+    x.fillRect(10 + (i * (W - 20)) / nb, H - 10 - (c / m) * (H - 30), (W - 20) / nb - 1, (c / m) * (H - 30)),
+  );
+  x.font = "13px sans-serif";
+  [
+    [((h.indexOf(m) + 0.5) * hi) / nb, "#2a7", "мода"],
+    [med, "#e80", "медиана"],
+    [mean, "#d22", "среднее"],
+  ].forEach(([a, c, t], i) => {
+    x.strokeStyle = c;
+    x.fillStyle = c;
+    x.lineWidth = 2;
+    x.beginPath();
+    x.moveTo(X(a), 10);
+    x.lineTo(X(a), H - 10);
+    x.stroke();
+    x.fillText(t + " " + a.toFixed(2), Math.min(W - 110, X(a) + 4), 22 + i * 15);
+  });
+}
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+  pk = (r) => r[ri(0, r.length - 1)],
+  f3 = fmt,
+  C = (n, k) => {
+    let r = 1;
+    for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i;
+    return r;
+  };
+const bank = [
+  {
+    id: "2.1",
+    t: 0,
+    h: "Апельсины в корзине",
+    q: "В ящике лежат 5 апельсинов и 4 яблока. Наудачу берут 3 фрукта. Найдите вероятность того, что все три фрукта — апельсины. Повторный выбор того же объекта исключён.",
+    steps: [
+      "Тройку выбирают без возвращения. Всего 9·8·7/6=84 набора, из пяти апельсинов получаем 5·4·3/6=10.",
+      "C(5,3)/C(9,3)=10/84",
+    ],
+    a: "0,119",
+    trap: "После каждого выбора доля апельсинов меняется.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.2",
+    t: 0,
+    h: "Совпадение чисел",
+    q: "Фокусник предлагает трём зрителям задумать по одному числу от 1 до 10; выбор каждого числа равновозможен. Найдите вероятность того, что среди задуманных чисел есть совпадающие. Выборы независимы и равномерны.",
+    steps: [
+      "Из 1000 упорядоченных троек выделим тройки без повторов. Для первого зрителя есть 10 вариантов, далее 9 и 8. Вычитаем 720 из 1000.",
+      "1−10·9·8/10³",
+    ],
+    a: "0,28",
+    trap: "Три одинаковых числа тоже считаются совпадением.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.3",
+    t: 0,
+    h: "Пара карточек",
+    q: "На 20 карточках написаны числа 201, 202, …, 220. Наудачу вынимают две карточки. Найдите вероятность того, что вынуты карточки с числами 207 и 213. Повторный выбор того же объекта исключён.",
+    steps: ["Две позиции из двадцати можно выбрать 20·19/2=190 способами. Требуемая пара одна.", "1/C(20,2)"],
+    a: "1/190",
+    trap: "Если учитывать порядок, подходящих исходов тоже два.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.4",
+    t: 0,
+    h: "Изношенные детали",
+    q: "Устройство состоит из 5 элементов, 2 из которых изношены. При включении устройства случайным образом включаются 2 элемента. Найдите вероятность того, что включены только неизношенные элементы.",
+    steps: ["Исправны 5−2=3 элемента. Есть 3 пары из них и 5·4/2=10 пар всего.", "C(3,2)/C(5,2)"],
+    a: "0,3",
+    trap: "Одна исправная деталь ещё не обеспечивает нужное событие.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.5",
+    t: 0,
+    h: "Два цвета",
+    q: "В урне N шаров: M белых и N−M чёрных. Из урны наудачу извлекают n шаров. Найдите вероятность того, что среди них окажется ровно m белых. Повторный выбор того же объекта исключён.",
+    steps: [
+      "Сначала выбираем m белых, затем n−m чёрных. Каждую пару наборов можно объединить единственным способом. Например, при N=9, M=5, n=3, m=2 получим 10·4/84=10/21.",
+      "Все C(N,n) наборов равновероятны.",
+    ],
+    a: "C(M,m)·C(N−M,n−m)/C(N,n)",
+    trap: "Если m>M или n−m>N−M, вероятность нулевая.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.7",
+    t: 0,
+    h: "Три цвета",
+    q: "В урне 15 белых, 5 красных и 10 чёрных шаров. Наудачу вынимают один шар. Найдите вероятность того, что он: а) белый; б) красный; в) чёрный.",
+    steps: [
+      "Получаем 15+5+10=30 отдельных равновероятных исходов. Делим число шаров каждого цвета на 30.",
+      "15/30, 5/30, 10/30",
+    ],
+    a: "1/2; 1/6; 1/3",
+    trap: "Равновероятны шары, цвета имеют разную частоту.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.8",
+    t: 0,
+    h: "Забытые цифры",
+    q: "Набирая номер телефона, абонент забыл две последние цифры, но помнит, что одна из них — ноль, а другая — нечётная. Найдите вероятность того, что он наберёт номер правильно.",
+    steps: [
+      "Нечётная цифра выбирается из 1, 3, 5, 7, 9. У нуля две позиции. Правильный вариант один.",
+      "5·2=10 вариантов",
+    ],
+    a: "0,1",
+    trap: "Ноль в начале пары допустим.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.9",
+    t: 0,
+    h: "Соседи на скамейке",
+    q: "На скамейку из семи мест случайным образом садятся семь человек. Найдите вероятность того, что два определённых человека окажутся рядом. Скамейка прямая, все рассадки равновероятны.",
+    steps: [
+      "Из семи мест получаем шесть соседних пар. Двоих можно поменять местами, остальных рассадить 5! способами.",
+      "6·2·5!/7!",
+    ],
+    a: "2/7",
+    trap: "Крайние места на прямой не соседствуют.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.10",
+    t: 0,
+    h: "Экзаменационный билет",
+    q: "Студент знает ответы на 25 из 60 экзаменационных вопросов. Чтобы сдать экзамен, нужно ответить не менее чем на 2 из 3 заданных вопросов. Найдите вероятность того, что студент сдаст экзамен. Повторный выбор того же объекта исключён.",
+    steps: [
+      "Неизвестны 35 ответов. Два знакомых вопроса дают 300·35=10500 билетов, три — ещё 2300. Всего 34220 билетов.",
+      "Σ_{k=2,3}C(25,k)C(35,3−k)/C(60,3)",
+    ],
+    a: "640/1711",
+    trap: "«Не менее двух» включает все три.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.11",
+    t: 0,
+    h: "Четыре лунки",
+    q: "Четыре шарика независимо разбрасывают по четырём лункам; в каждую лунку шарик попадает с одинаковой вероятностью. Найдите вероятность того, что в каждой лунке окажется ровно по одному шарику.",
+    steps: [
+      "У каждого шарика четыре варианта. Без столкновений выбор последовательно сокращается до 4, 3, 2, 1.",
+      "4!/4⁴",
+    ],
+    a: "3/32",
+    trap: "Разные количества шаров по лункам не равновероятны.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.12",
+    t: 0,
+    h: "Делимость на пять",
+    q: "Наудачу выбирают четырёхзначное число. Найдите вероятность того, что оно кратно 5.",
+    steps: ["Среди 9000 чисел у 9·10·10·2=1800 последняя цифра равна 0 или 5.", "1/5"],
+    a: "0,2",
+    trap: "Первая цифра не может быть нулём.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.15",
+    t: 0,
+    h: "Третье извлечение",
+    q: "В урне 20 белых и 5 чёрных шаров. Шары извлекают наудачу по одному без возвращения до появления белого. Найдите вероятность того, что придётся делать третье извлечение.",
+    steps: [
+      "До третьего шага доходим, когда два первых шара чёрные. После первого остаётся 4 чёрных среди 24.",
+      "первые два чёрные: (5/25)(4/24)",
+    ],
+    a: "1/30",
+    trap: "Цвет третьего шара не задан.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.16",
+    t: 0,
+    h: "Четыре свойства числа",
+    q: "Наудачу выбирают четырёхзначное число. Найдите вероятность того, что: а) оно читается одинаково слева направо и справа налево (например, 1551); б) оно кратно 5; в) все его цифры нечётные; г) все его цифры чётные.",
+    steps: [
+      "Всего 9·10³ вариантов. Палиндром задают первые две цифры. Для кратности пяти ограничиваем только последнюю. Для одноцветной чётности считаем варианты на каждой позиции.",
+      "9·10/9000; 1/5; 5⁴/9000; 4·5³/9000",
+    ],
+    a: "0,01; 0,2; 0,069; 0,056",
+    trap: "Чётных цифр пять, но в старшем разряде допустимы только четыре.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.17",
+    t: 0,
+    h: "Две половины колоды",
+    q: "Колоду из 36 карт (18 чёрных и 18 красных) делят пополам. Найдите вероятность того, что в обеих пачках чёрных и красных карт окажется поровну.",
+    steps: [
+      "Достаточно выбрать первую половину. В неё должны войти девять карт каждого цвета. Остаток тогда автоматически сбалансирован.",
+      "C(18,9)²/C(36,18)",
+    ],
+    a: "0,2605",
+    trap: "Повторно умножать на вероятность баланса второй пачки нельзя.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.18",
+    t: 0,
+    h: "Последняя карточка",
+    q: "Числа 1, 2, 3, 4, 5 написаны на пяти карточках. Наугад последовательно выбирают три карточки и выкладывают вынутые цифры слева направо. Найдите вероятность того, что получится чётное трёхзначное число.",
+    steps: [
+      "Каждая цифра одинаково часто оказывается в конце. Из 5·4·3=60 троек подходят 2·4·3=24.",
+      "последняя цифра 2 или 4: 2/5",
+    ],
+    a: "0,4",
+    trap: "Чётность зависит только от единиц.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.19",
+    t: 0,
+    h: "Однокурсники в электричке",
+    q: "Десять студентов договорились ехать определённым электропоездом, но не условились о вагоне. В составе 10 вагонов, все распределения студентов по вагонам равновероятны. Найдите вероятность того, что никакие двое студентов не окажутся в одном вагоне.",
+    steps: [
+      "Все 10 студентов независимо выбирают вагон. Для рассадки без совпадений остаётся 10·9·…·1 способов.",
+      "10!/10¹⁰",
+    ],
+    a: "0,00036",
+    trap: "Студенты различимы, поэтому одной схемы «по одному» недостаточно.",
+    src: "Глава 2",
+  },
+  {
+    id: "3.1",
+    t: 0,
+    h: "Два приёмника",
+    q: "Два радиста независимо друг от друга пытаются принять сигнал передатчика. Первый принимает его с вероятностью 0,6, второй — с вероятностью 0,8. Найдите вероятность того, что сигнал примет хотя бы один из них.",
+    steps: [
+      "Противоположное событие — оба пропустили сигнал. Их вероятности неудачи равны 1−0,6 и 1−0,8.",
+      "1−0,4·0,2",
+    ],
+    a: "0,92",
+    trap: "Сумма вероятностей приёма учитывает совместный успех дважды.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.2",
+    t: 0,
+    h: "Два успеха",
+    q: "Два стрелка независимо друг от друга делают по одному выстрелу по одной мишени. Вероятность попадания у первого 0,7, у второго 0,5. Найдите вероятность того, что в мишень попадут оба.",
+    steps: ["Требуется пересечение независимых событий. По правилу умножения P(A∩B)=P(A)P(B).", "0,7·0,5"],
+    a: "0,35",
+    trap: "Слово «оба» исключает одиночные успехи.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.3",
+    t: 0,
+    h: "Проверка лампочек",
+    q: "В партии лампочек в среднем 4 % брака. Наудачу выбраны две лампочки. Найдите вероятность того, что хотя бы одна из них неисправна. Считайте результаты независимыми.",
+    steps: [
+      "В независимой модели одна лампа исправна с вероятностью 1−0,04=0,96. Обе исправны с вероятностью 0,9216.",
+      "1−0,96²",
+    ],
+    a: "0,0784",
+    trap: "Для конечной партии с известным составом без возвращения нужна другая модель.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.4",
+    t: 0,
+    h: "Две части прибора",
+    q: "В приборе есть генератор и осциллограф. За время работы генератор выходит из строя с вероятностью 0,3, осциллограф — с вероятностью 0,2; отказы независимы. Найдите вероятность того, что прибор будет работать исправно. Прибор исправен, только когда работают обе части.",
+    steps: ["Для работы прибора нужны обе части. Их вероятности исправности равны 1−0,3 и 1−0,2.", "0,7·0,8"],
+    a: "0,56",
+    trap: "Совместный отказ входит в оба отдельных отказа.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.5",
+    t: 0,
+    h: "Три передатчика",
+    q: "Радист пытается принять сигналы трёх передатчиков с вероятностями приёма 0,5; 0,4 и 0,3 соответственно (независимо). Найдите вероятность того, что он примет сигналы всех трёх передатчиков.",
+    steps: ["Сначала оба первых сигнала должны дойти, P=0,5·0,4=0,2. Затем нужен третий.", "0,5·0,4·0,3"],
+    a: "0,06",
+    trap: "Вероятности приёма различны, возводить среднюю вероятность в куб нельзя.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.6",
+    t: 0,
+    h: "Хотя бы один белый",
+    q: "В урне 3 белых и 4 чёрных шара. Наудачу вынимают три шара. Найдите вероятность того, что хотя бы один из них белый. Повторный выбор того же объекта исключён.",
+    steps: ["Из 35 троек только C(4,3)=4 полностью чёрные. Вычитаем эту долю из единицы.", "1−C(4,3)/C(7,3)"],
+    a: "31/35",
+    trap: "При извлечении без возврата состав меняется.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.7",
+    t: 0,
+    h: "Шестёрка в серии",
+    q: "Игральный кубик бросают 6 раз. Найдите вероятность того, что хотя бы один раз выпадет шестёрка.",
+    steps: [
+      "За один бросок пять граней из шести дают неудачу. Все шесть неудач имеют вероятность 15625/46656.",
+      "1−(5/6)⁶",
+    ],
+    a: "0,6651",
+    trap: "Среднее число шестёрок равно единице, но успех не гарантирован.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.8",
+    t: 0,
+    h: "Две стороны стола",
+    q: "За прямоугольный стол, с каждой длинной стороны которого стоит по 4 стула, в случайном порядке садятся 4 мальчика и 4 девочки. Найдите вероятность того, что все мальчики окажутся с одной стороны стола.",
+    steps: [
+      "Места мальчиков задают один из 70 наборов. Подходят ровно два набора по четыре места.",
+      "2/C(8,4)",
+    ],
+    a: "1/35",
+    trap: "Заранее не сказано, какая сторона нужна.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.9",
+    t: 0,
+    h: "Круглый стол",
+    q: "За круглый стол в случайном порядке садятся 4 мальчика и 4 девочки. Найдите вероятность того, что все мальчики будут сидеть рядом друг с другом.",
+    steps: [
+      "Пронумеруем стулья. Блок из четырёх мест начинается с любого из восьми стульев. Всего 70 наборов.",
+      "8/C(8,4)",
+    ],
+    a: "4/35",
+    trap: "Блок может пересекать границу между восьмым и первым местами.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.10",
+    t: 0,
+    h: "Один сигнал",
+    q: "Для сигнализации об аварии установлены два независимо работающих сигнализатора. При аварии первый срабатывает с вероятностью 0,95, второй — с вероятностью 0,9. Найдите вероятность того, что при аварии сработает ровно один сигнализатор.",
+    steps: [
+      "Разобьём случай на два несовместных. Первый сработал один с вероятностью 0,095, второй один — 0,045.",
+      "0,95·0,1+0,05·0,9",
+    ],
+    a: "0,14",
+    trap: "Совместное срабатывание не засчитывается.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.11",
+    t: 0,
+    h: "Испытательный срок",
+    q: "Новому работнику предоставляют три попытки проявить способности. Вероятности успеха в первой, второй и третьей попытках равны 0,2; 0,3 и 0,4, исходы независимы. Найдите вероятность того, что работник оправдает доверие (хотя бы одна попытка будет успешной).",
+    steps: [
+      "Вероятности неудачи равны 0,8, 0,7 и 0,6. Перемножаем их и исключаем общий провал.",
+      "1−0,8·0,7·0,6",
+    ],
+    a: "0,664",
+    trap: "При разных шансах нельзя использовать одну и ту же степень.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.12",
+    t: 0,
+    h: "Две шестёрки",
+    q: "Сколько раз нужно бросить пару игральных костей, чтобы с вероятностью не менее 0,5 хотя бы один раз выпала сумма очков, равная 12?",
+    steps: [
+      "Из 36 пар сумму 12 даёт только (6,6). Для n попыток решаем (35/36)ⁿ≤1/2. Деление на ln(35/36)<0 меняет знак.",
+      "1−(35/36)ⁿ≥0,5 → n≥24,605…",
+    ],
+    a: "n≥25",
+    trap: "Округляем вверх, иначе порог не достигнут.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.13",
+    t: 0,
+    h: "Короткое сообщение",
+    q: "При передаче текста 10 % букв искажается. Найдите вероятность того, что все 5 букв сообщения будут приняты правильно. Считайте результаты независимыми.",
+    steps: [
+      "Для каждой буквы вероятность верной передачи 1−0,1=0,9. При независимости умножаем пять одинаковых множителей.",
+      "0,9⁵",
+    ],
+    a: "0,59",
+    trap: "Без независимости ошибок одной частоты недостаточно.",
+    src: "Глава 3",
+  },
+  {
+    id: "3.14",
+    t: 0,
+    h: "Приёмка партии",
+    q: "Партию из 100 деталей подвергают выборочному контролю: партию бракуют, если среди пяти проверенных деталей есть хотя бы одна бракованная. Найдите вероятность того, что партия, содержащая 5 % бракованных деталей, будет принята.",
+    steps: [
+      "Из 100 деталей годны 95. Для приёмки нужны пять исправных, то есть 95/100·94/99·93/98·92/97·91/96.",
+      "C(95,5)/C(100,5)",
+    ],
+    a: "0,770",
+    trap: "Вероятность пятого выбора уже отличается от 0,95.",
+    src: "Глава 3",
+  },
+  {
+    id: "4.7",
+    t: 0,
+    h: "Одноцветная тройка",
+    q: "В ящике 4 белых и 5 чёрных шаров. Наугад вынимают три шара. Найдите вероятность того, что они одного цвета. Повторный выбор того же объекта исключён.",
+    steps: [
+      "Всего C(9,3)=84 тройки. Из четырёх белых можно оставить за бортом один, из пяти чёрных — два.",
+      "(C(4,3)+C(5,3))/C(9,3)=(4+10)/84",
+    ],
+    a: "1/6",
+    trap: "Разрешены оба цвета, их вклады складываются.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.8",
+    t: 0,
+    h: "Соседние короли",
+    q: "На шахматную доску наугад ставят двух королей, чёрного и белого, на разные клетки. Позиция недопустима, если короли стоят на соседних клетках (в том числе по диагонали). Найдите вероятность того, что позиция допустима.",
+    steps: [
+      "Считаем запрещённые пары по направлениям. В каждом квадрате 2×2 две диагонали. Для каждой пары есть две расстановки цветов.",
+      "Всего 64·63=4032. Соседние пары: гориз. 8·7=56, верт. 56, диаг. 2·7·7=98, итого 210, упорядоченных 420. 4032−420=3612",
+    ],
+    a: "3612/4032≈0,896",
+    trap: "У угловых и центральных клеток разное число соседей.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.11",
+    t: 0,
+    h: "Возрастающий код",
+    q: "Найдите вероятность угадать с первой попытки пин-код телефона, если известно, что он состоит из четырёх строго возрастающих цифр. Первая цифра может быть нулём. Все подходящие коды равновероятны.",
+    steps: [
+      "Выбираем четыре цифры без повторов. Для каждого набора допустим единственный порядок. 10·9·8·7/24=210.",
+      "Каждому набору из 4 разных цифр соответствует один возрастающий порядок: C(10,4)=210",
+    ],
+    a: "1/210",
+    trap: "Код может начинаться с нуля.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.12",
+    t: 0,
+    h: "Коты по коробкам",
+    q: "Каждый из трёх котов спит в одной из трёх коробок; коробки выбираются независимо и равновероятно. Найдите вероятность того, что все коты спят в одной коробке.",
+    steps: [
+      "Первый кот выбирает любую коробку. Два остальных должны повторить выбор, каждый с шансом 1/3.",
+      "3 коробки · (1/3)³",
+    ],
+    a: "1/9",
+    trap: "Совпадение в любой коробке вероятнее совпадения в заданной.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.13",
+    t: 0,
+    h: "Акробаты",
+    q: "Три гимнаста стоят друг на друге. Вероятность падения нижнего равна 0,08, среднего — 0,5, верхнего — 0,31 (независимо). Найдите вероятность того, что трюк не удастся.",
+    steps: [
+      "Успех требует трёх независимых удач. Для каждой берём дополнение вероятности падения.",
+      "1−(1−0,08)(1−0,5)(1−0,31)=1−0,92·0,5·0,69=1−0,3174",
+    ],
+    a: "0,683",
+    trap: "Отказы могут совпасть, складывать их напрямую нельзя.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.14",
+    t: 0,
+    h: "Единственный отличник",
+    q: "Двое соперников участвуют в олимпиаде. Вероятность того, что первый верно решит все задачи, равна 0,89, второй — 0,92 (независимо). Найдите вероятность того, что все задачи верно решит только один из них.",
+    steps: [
+      "Выделим два случая. Первый справился, второй нет, или наоборот. Каждый случай задаёт пару независимых исходов.",
+      "0,89·0,08+0,11·0,92=0,0712+0,1012",
+    ],
+    a: "0,1724",
+    trap: "Успех обоих не входит в ответ.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.16",
+    t: 0,
+    h: "Двое сдали",
+    q: "Вероятности провалить экзамен у трёх друзей равны 0,01; 0,03 и 0,1 соответственно (независимо). Найдите вероятность того, что экзамен сдадут ровно двое из них.",
+    steps: [
+      "Выбираем единственного не сдавшего. Для каждого кандидата умножаем вероятность провала на вероятности успеха друзей.",
+      "Ровно один провал: 0,01·0,97·0,9+0,99·0,03·0,9+0,99·0,97·0,1=0,00873+0,02673+0,09603",
+    ],
+    a: "0,1315",
+    trap: "Три варианта имеют неодинаковые вероятности.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.18",
+    t: 0,
+    h: "Импортная техника",
+    q: "На складе 12 телевизоров, из них 8 импортного производства. Наугад взяты пять телевизоров. Найдите вероятность того, что: а) среди них более двух импортных; б) все пять отечественного производства. Повторный выбор того же объекта исключён.",
+    steps: [
+      "Всего C(12,5)=792 комплекта. Для k импортных добираем 5−k отечественных из четырёх.",
+      "а) k=3,4,5: (C(8,3)C(4,2)+C(8,4)C(4,1)+C(8,5))/C(12,5)=(336+280+56)/792. б) отечественных только 4 < 5 → невозможно",
+    ],
+    a: "а) 0,8485 б) 0",
+    trap: "Больше двух означает минимум три.",
+    src: "Глава 4",
+  },
+  {
+    id: "Р4.2",
+    t: 0,
+    h: "Археологи и канаты",
+    q: "По сохранившейся схеме нужно сопоставить пять разных колонн с пятью канатами. Знаку ξ подходит только № 4, знакам γ и ⊥ подходят № 1 и 2, а знакам / и ≡ подходят № 3 и 5. Каждый канат используется один раз. Археологи выбирают наугад среди допустимых схем. Каков шанс сразу восстановить единственно верную?",
+    steps: [
+      "Фиксируем ξ. Для γ выбираем один из двух канатов, второй достаётся ⊥.",
+      "Оставшаяся пара допускает два порядка независимо от первой. Всего 1·2·2=4 схемы.",
+    ],
+    a: "1/4=0,25.",
+    trap: "Из 5! перестановок заведомо неверные уже исключены.",
+    src: "Раздел 4 · реконструкция",
+  },
+  {
+    id: "4.1",
+    t: 1,
+    h: "Источник брака",
+    q: "В двух коробках лежат однотипные диоды: в первой 20 штук, из них 2 неисправных; во второй 10 штук, из них 4 неисправных. Наугад выбрана коробка, а из неё наугад — диод. Он оказался неисправным. Найдите вероятность того, что он взят из второй коробки.",
+    steps: [
+      "Берём две ветви дерева с весами 1/2. Доли неисправных равны 2/20 и 4/10. Среди всех неисправных исходов выделяем вторую ветвь.",
+      "H₁,H₂ по 1/2; P(A|H₁)=0,1; P(A|H₂)=0,4. P(A)=0,05+0,2=0,25. P(H₂|A)=0,2/0,25",
+    ],
+    a: "0,8",
+    trap: "Шанс выбора коробки не пропорционален её размеру.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.2",
+    t: 1,
+    h: "Приём подтверждён",
+    q: "Два радиста независимо друг от друга пытались принять сигнал; первый принимает его с вероятностью 0,6, второй — с вероятностью 0,8. Известно, что сигнал принял хотя бы один из них. Найдите вероятность того, что его приняли оба.",
+    steps: [
+      "После сообщения о приёме исключаем исход «оба пропустили». В оставшемся пространстве выделяем совместный успех 0,6·0,8.",
+      "P(хотя бы один)=1−0,4·0,2=0,92; P(оба)=0,48; условная: 0,48/0,92",
+    ],
+    a: "12/23≈0,522",
+    trap: "Условие «хотя бы один» допускает обоих.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.3",
+    t: 1,
+    h: "Неисправный конденсатор",
+    q: "В двух коробках лежат однотипные конденсаторы: в первой 20 штук, из них 3 неисправных; во второй 40 штук, из них 2 неисправных. Наугад выбрана коробка, а из неё — конденсатор; он оказался неисправным. Найдите вероятность того, что он взят из первой коробки.",
+    steps: [
+      "Для первой ветви вероятность наблюдения 3/20, для второй 2/40. Умножаем каждую на 1/2 и нормируем.",
+      "P(A|H₁)=0,15; P(A|H₂)=0,05; P(A)=0,1; P(H₁|A)=0,075/0,1",
+    ],
+    a: "0,75",
+    trap: "Деление 3 на 5 соответствовало бы смешиванию коробок.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.4",
+    t: 1,
+    h: "Единственное попадание",
+    q: "Два стрелка независимо друг от друга делают по одному выстрелу по одной мишени; вероятности попадания равны 0,7 и 0,6. После стрельбы в мишени обнаружена одна пробоина. Найдите вероятность того, что попал первый стрелок. Считайте, что два попадания всегда различимы.",
+    steps: [
+      "Успех первого должен сопровождаться неудачей второго. Для знаменателя добавим обратный порядок.",
+      "Ровно один попал: первый 0,7·0,4=0,28, второй 0,3·0,6=0,18; 0,28/0,46",
+    ],
+    a: "14/23≈0,609",
+    trap: "Знаменатель исключает и двойной успех, и двойную неудачу.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.5",
+    t: 1,
+    h: "Лампы двух заводов",
+    q: "На базе хранятся лампы двух заводов: 70 % изготовлено на первом заводе, 30 % — на втором. Стандарту соответствуют 90 % ламп первого завода и 80 % ламп второго. Найдите вероятность того, что наудачу взятая лампа соответствует стандарту.",
+    steps: [
+      "Разделим поставку на заводы. Из 100 условных ламп 70·0,9=63 годных даст первый, 30·0,8=24 второй.",
+      "0,7·0,9+0,3·0,8=0,63+0,24",
+    ],
+    a: "0,87",
+    trap: "Простое среднее не учитывает размеры поставок.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.6",
+    t: 1,
+    h: "Дневная и ночная связь",
+    q: "Радиосообщение передают днём (с вероятностью 3/4) или ночью (с вероятностью 1/4). Из-за помех вероятность успешного приёма днём равна 0,6, ночью — 0,8. Найдите вероятность того, что сообщение будет принято.",
+    steps: [
+      "Вероятность дневного успешного приёма равна 3/4·0,6, ночного — 1/4·0,8. Эти ветви несовместны.",
+      "0,75·0,6+0,25·0,8=0,45+0,2",
+    ],
+    a: "0,65",
+    trap: "Вероятности успеха относятся к разным условиям.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.9",
+    t: 1,
+    h: "Мостиковая схема",
+    q: "Элементы 1–5 соединены в цепь с одним входом и одним выходом по мостиковой схеме: элементы 1 и 2 образуют верхний путь, элементы 4 и 5 — нижний, а элемент 3 соединяет середины этих путей. Отказы элементов независимы; отказ элемента прерывает сигнал в его ветви. Вероятности отказа элементов 1–5 равны 0,1; 0,2; 0,3; 0,4; 0,5. Найдите вероятность того, что сигнал пройдёт со входа на выход.",
+    steps: [
+      "Фиксируем состояние перемычки. При замкнутой перемычке середины совпадают. При разрыве остаются два независимых пути.",
+      "Работают p=0,9; 0,8; 0,7; 0,6; 0,5. Разложим по состоянию элемента 3. Работает (0,7): (1∥ 4)·(2∥ 5)=(1−0,1·0,4)(1−0,2·0,5)=0,96·0,9=0,864. Отказ (0,3): (1·2)∥(4·5)=1−(1−0,72)(1−0,3)=0,804. Итого 0,7·0,864+0,3·0,804",
+    ],
+    a: "0,846",
+    trap: "Пути через общий элемент зависимы, пока не задано его состояние.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.10",
+    t: 1,
+    h: "Причина отказа",
+    q: "Элемент 1 соединён последовательно с блоком из двух параллельных элементов 2 и 3. Отказы независимы; вероятности отказа элементов 1, 2, 3 равны 0,2; 0,4; 0,6. Сигнал со входа на выход не прошёл. Найдите вероятность того, что: а) элемент 1 отказал; б) отказал только элемент 1; в) элемент 2 отказал; г) отказал только элемент 2.",
+    steps: [
+      "Система работает, когда первый исправен и хотя бы один из остальных исправен. В каждом пункте делим вероятность совместного события с отказом системы на 0,392.",
+      "P(работает)=0,8·(1−0,4·0,6)=0,608 → P(отказ)=0,392. а) отказ 1 всегда ломает систему: 0,2/0,392. б) 1 отказал, 2 и 3 работают: 0,2·0,6·0,4=0,048. в) 2 отказал: (1 отказал) 0,2·0,4=0,08 или (1 работает, 3 отказал) 0,8·0,4·0,6=0,192; сумма 0,272. г) 1 и 3 работают → система работает, событие невозможно Делим 0,048 и 0,272 на 0,392 в пунктах б и в.",
+    ],
+    a: "а) 0,510 б) 0,122 в) 0,694 г) 0",
+    trap: "«Отказал первый» разрешает другие отказы, «только первый» запрещает.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.15",
+    t: 1,
+    h: "Две поставки",
+    q: "В город поступило 3000 л молока с первого завода и 3500 л — со второго. Среди продукции первого завода 1,5 % непригодного молока, второго — 1 %. Найдите вероятность того, что купленный в городе литр молока окажется непригодным.",
+    steps: [
+      "В общем объёме 6500 литров считаем непригодные литры каждого предприятия.",
+      "(3000·0,015+3500·0,01)/6500=(45+35)/6500",
+    ],
+    a: "0,0123",
+    trap: "Заводы поставили разные объёмы.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.17",
+    t: 1,
+    h: "Смешанный канал",
+    q: "Два датчика посылают сигналы в общий канал связи, причём первый посылает вдвое больше сигналов, чем второй. Вероятность искажения сигнала первого датчика равна 0,06, второго — 0,03. Найдите вероятность того, что случайный сигнал в общем канале не искажён.",
+    steps: [
+      "На каждые три сигнала в среднем два приходятся на первый источник. Вероятности верной передачи равны 0,94 и 0,97.",
+      "Доли 2/3 и 1/3: (2/3)0,94+(1/3)0,97",
+    ],
+    a: "0,953",
+    trap: "Веса источников относятся к числу сигналов.",
+    src: "Глава 4",
+  },
+  {
+    id: "4.19",
+    t: 1,
+    h: "Три эксперта",
+    q: "Три контролёра определяют химический состав продукта и ошибаются с вероятностями 1/5, 1/4 и 1/3 соответственно. При одновременном контроле трёх проб состав оказался верно определённым ровно для двух проб. Найдите вероятность того, что ошибся третий контролёр. Считайте результаты независимыми.",
+    steps: [
+      "Наблюдение оставляет ровно три варианта ошибки. При независимой работе для каждого умножаем вероятность ошибки на две вероятности верных выводов.",
+      "H₃ (ошибся третий): 0,8·0,75·(1/3)=0,2; H₂: 0,8·0,25·(2/3)=0,1333; H₁: 0,2·0,75·(2/3)=0,1. Сумма 0,4333; 0,2/0,4333",
+    ],
+    a: "0,4615",
+    trap: "Условные веса экспертов не равны одной трети.",
+    src: "Глава 4",
+  },
+  {
+    id: "Р4.4",
+    t: 1,
+    h: "Оракул и амулет",
+    q: "Среди десяти человек один взял амулет. Оракул обвиняет виновного с вероятностью 0,95, каждого невиновного — с вероятностью 0,1. Ответы при заданном виновнике независимы. Какова вероятность невиновности случайного человека, которого обвинили при одиночной проверке? При проверке всех каков шанс обвинить ровно одного невиновного и пропустить виновного?",
+    steps: [
+      "Вероятность обвинения равна 0,1·0,95+0,9·0,1=0,185. Вклад невиновных 0,09. По Байесу делим его на 0,185.",
+      "Во второй части выбираем одного из девяти, учитываем ложное обвинение, восемь оправданий и пропуск виновного.",
+    ],
+    a: "0,09/0,185≈0,48649 и 9·0,1·0,9⁸·0,05≈0,01937.",
+    trap: "Во второй части событие совместное, в первой — условное.",
+    src: "Раздел 4 · реконструкция",
+  },
+  {
+    id: "2.6",
+    t: 2,
+    h: "Точка на отрезке",
+    q: "Точку наудачу бросают на отрезок [0; 2]. Найдите вероятность того, что она попадёт в отрезок [0,5; 1,4].",
+    steps: [
+      "При равномерном выборе вероятность пропорциональна длине. Искомая длина равна 1,4−0,5=0,9.",
+      "длина 0,9 / 2",
+    ],
+    a: "0,45",
+    trap: "Концы интервала имеют нулевую вероятность.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.13",
+    t: 2,
+    h: "Круг в прямоугольнике",
+    q: "В прямоугольник размером 5×4 см² целиком расположен круг радиусом 1,5 см. В прямоугольнике случайным образом ставят точку. Найдите вероятность того, что она окажется внутри круга.",
+    steps: ["Круг целиком помещается внутри. Его площадь π·1,5², а у прямоугольника 5·4=20.", "π·2,25/20"],
+    a: "9π/80",
+    trap: "Положение круга неважно, пока он не выходит за границы.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.14",
+    t: 2,
+    h: "Под прямой и гиперболой",
+    q: "Наугад взяты два положительных числа, каждое из которых не больше 3. Найдите вероятность того, что их сумма не превосходит 3, а произведение не больше 14/9. Выборы независимы и равномерны.",
+    steps: [
+      "Начинаем с треугольника площади 3²/2. Вычитаем участок между y=3−x и y=14/(9x). На отрезке между корнями интеграл их разности равен [3x−x²/2−(14/9)ln x] от 2/3 до 7/3.",
+      "Корни x²−3x+14/9=0: 2/3 и 7/3. Площадь = 4,5−(2,5−(14/9)ln3,5)=3,949; /9",
+    ],
+    a: "(2+(14/9)ln(7/2))/9 ≈ 0,438749",
+    trap: "Перемножать вероятности ограничений нельзя, они зависят от одной пары координат.",
+    src: "Глава 2",
+  },
+  {
+    id: "2.20",
+    t: 2,
+    h: "Договорились на час",
+    q: "Двое друзей договорились встретиться между 16 и 17 часами. Пришедший первым ждёт второго 20 минут и уходит. Моменты прихода равновозможны и независимы. Найдите вероятность того, что друзья встретятся.",
+    steps: [
+      "Отсчитываем минуты от 16 часов. Из квадрата 60² вычитаем два треугольника с катетом 60−20=40. В общем виде для w≤T получаем 1−(1−w/T)².",
+      "1−(1−20/60)²",
+    ],
+    a: "5/9",
+    trap: "Учитывайте обе очередности прихода.",
+    src: "Глава 2",
+  },
+  {
+    id: "Р4.1",
+    t: 2,
+    h: "Вася и транспорт",
+    q: "Вася едет на автобусе 15 минут, затем на метро 8 минут и идёт пешком ещё 3 минуты. Пересадка мгновенна. Независимые ожидания автобуса и поезда равномерны на целых числах от 1 до 7 и от 1 до 3 минут соответственно. Каковы шансы ждать автобус не меньше пяти минут и суммарно ждать не более четырёх? Затем замените ожидания на непрерывные от 0 до 7 и от 0 до 3. Найдите без интегралов вероятность добраться менее чем за 32 минуты.",
+    steps: [
+      "Для автобуса подходят 5, 6, 7 минут. Получаем 3/7. Из 7·3 пар при ожидании поезда 1, 2, 3 минуты остаются 3, 2 и 1 вариант автобуса. Итого 6/21=2/7.",
+      "На ожидание остаётся 32−15−8−3=6 минут. В прямоугольнике 7×3 отсекаем трапецию с основаниями 7−6=1 и 7−3=4 и высотой 3. Её площадь 7,5.",
+    ],
+    a: "3/7, 2/7 и 1−7,5/21=9/14.",
+    trap: "Непрерывное ожидание требует площадей. Фраза о позднем выходе сама по себе распределение не меняет.",
+    src: "Раздел 4",
+  },
+  {
+    id: "Р4.5",
+    t: 2,
+    h: "Замок и пять отверстий",
+    q: "Восстановленная модель. Центр круглого стержня диаметра 6 при каждой независимой попытке равномерно попадает в область площади S. В ней пять непересекающихся круглых отверстий диаметра 10, каждое целиком внутри области. Определите вероятность полного попадания менее чем за три попытки и проверьте ориентир 0,013 при учебном S=9600.",
+    steps: [
+      "Допустимое расстояние от центра отверстия равно 5−3=2. Площадь для центра стержня 5π·2²=20π.",
+      "За один раз p=20π/S. Дважды промахнуться можно с вероятностью (1−p)².",
+    ],
+    a: "1−(1−20π/S)², при S=9600 около 0,01305.",
+    trap: "В шпаргалке площадь не указана. Без неё точный численный ответ не восстановить. Менее трёх означает максимум две попытки.",
+    src: "Раздел 4 · реконструкция",
+  },
+  {
+    id: "Г.1",
+    t: 2,
+    h: "Сломанная палка",
+    q: "Две точки разлома независимо равномерно выбирают на палке единичной длины. Какова вероятность сложить треугольник из трёх полученных отрезков?",
+    steps: [
+      "При x<y нужны x<1/2, y>1/2 и y−x<1/2. Это треугольник с вершинами (0,½), (½,½), (½,1).",
+      "Его площадь ½·½·½=1/8. Второй порядок точек даёт зеркальную область.",
+    ],
+    a: "2/8=1/4.",
+    trap: "Последовательный выбор куска для второго разлома меняет модель.",
+    src: "Геометрия",
+  },
+  {
+    id: "Г.2",
+    t: 2,
+    h: "Под гиперболой",
+    q: "Два числа независимо равномерно выбирают между нулём и единицей. Найдите вероятность того, что их произведение меньше c при 0<c<1. Посчитайте для c=0,25.",
+    steps: [
+      "При x<c подходит вся высота квадрата, её вклад c. Дальше высота равна c/x.",
+      "Интеграл от c до 1 равен c(ln 1−ln c).",
+    ],
+    a: "c(1−ln c)≈0,59657 при c=0,25.",
+    trap: "До x=c высота ограничена единицей.",
+    src: "Геометрия",
+  },
+  {
+    id: "Г.3",
+    t: 2,
+    h: "Корни уравнения",
+    q: "Коэффициенты x и y независимо равномерны на [0,1]. Как часто уравнение t²+2xt+y=0 имеет действительные корни?",
+    steps: [
+      "Дискриминант 4x²−4y неотрицателен при y≤x².",
+      "Площадь под параболой на единичном квадрате равна [x³/3]₀¹.",
+    ],
+    a: "1/3.",
+    trap: "Переменная уравнения t не является случайной координатой.",
+    src: "Геометрия",
+  },
+  {
+    id: "Г.4",
+    t: 2,
+    h: "Центр диска",
+    q: "Точку выбирают равномерно по площади диска радиуса R. Каков шанс оказаться ближе половины радиуса к центру?",
+    steps: [
+      "Малый диск имеет площадь πR²/4, большой πR².",
+      "Делим первую площадь на вторую. При R=2 получаем π/(4π).",
+    ],
+    a: "1/4.",
+    trap: "Равномерный радиус дал бы другой ответ.",
+    src: "Геометрия",
+  },
+  {
+    id: "Г.5",
+    t: 2,
+    h: "Монета на паркете",
+    q: "Центр монеты радиуса r равномерно расположен в клетке квадратного паркета со стороной a>2r. Какова вероятность не пересечь ни одного шва? Проверьте a=10, r=1.",
+    steps: [
+      "На каждой стороне нужна полоса запаса r. Для центра остаётся квадрат со стороной a−2r.",
+      "Делим площадь внутреннего квадрата на площадь клетки.",
+    ],
+    a: "(a−2r)²/a²=64/100=0,64.",
+    trap: "Запас нужен с обеих сторон каждой координаты.",
+    src: "Геометрия",
+  },
+  {
+    id: "Г.6",
+    t: 2,
+    h: "Игла Бюффона",
+    q: "На листе проведены параллельные линии с шагом d. Центр иглы длины l≤d равномерен по полосе, направление независимо и равномерно. Найдите шанс пересечения линии для общего случая и при l=1, d=2.",
+    steps: [
+      "Расстояние до ближайшей линии равномерно от 0 до d/2. При остром угле φ с линией требуется y≤l·sin φ/2.",
+      "Условный шанс l·sin φ/d усредняем с плотностью 2/π от 0 до π/2. Интеграл синуса равен 1.",
+    ],
+    a: "2l/(πd)=1/π≈0,31831.",
+    trap: "Длина больше шага требует ограничения условной вероятности единицей.",
+    src: "Геометрия",
+  },
+  {
+    id: "Г.7",
+    t: 2,
+    h: "Три хорды Бертрана",
+    q: "Каков шанс, что хорда длиннее стороны вписанного равностороннего треугольника? Сравните три модели — независимые равномерные концы на окружности, равномерное расстояние до центра и равномерную по площади середину.",
+    steps: [
+      "Порог длины √3R соответствует расстоянию середины меньше R/2. Для фиксированного первого конца второй должен попасть на дугу от 120° до 240°.",
+      "У дуги доля 120/360. У расстояния доля (R/2)/R. У середины доля площадей (R/2)²/R².",
+    ],
+    a: "Соответственно 1/3, 1/2, 1/4.",
+    trap: "Выражение «случайная хорда» не задаёт единственного распределения.",
+    src: "Геометрия",
+  },
+  {
+    id: "Г.8",
+    t: 2,
+    h: "Сравнение интервалов",
+    q: "Два независимых генератора выдают равномерные числа X от 1 до 3 и Y от 2 до 6. Найдите вероятность, что первый выдаст больше второго.",
+    steps: [
+      "Прямоугольник исходов имеет площадь (3−1)(6−2)=8. Только для x>2 есть подходящие значения y.",
+      "Область 2<y<x<3 образует треугольник с катетами 1 и 1.",
+    ],
+    a: "(1/2)/8=1/16.",
+    trap: "Пересечение отрезков само по себе не даёт вероятность сравнения.",
+    src: "Геометрия",
+  },
+  {
+    id: "5.1",
+    t: 3,
+    h: "Две шестёрки за пять бросков",
+    q: "Честный кубик независимо бросают пять раз. Какова вероятность увидеть шестёрку ровно дважды за всю серию?",
+    steps: [
+      "Выбираем две позиции успехов из пяти. В остальных трёх допускается любая из пяти других граней.",
+      "n=5, p=1/6: C(5,2)(1/6)²(5/6)³=10·125/7776",
+    ],
+    a: "1250/7776≈0,1608",
+    trap: "Заданный порядок даёт лишь один из десяти вариантов.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.2",
+    t: 3,
+    h: "Шесть гербов",
+    q: "Десять честных монет подбрасывают независимо. Найдите вероятность того, что ровно шесть из них лягут гербом вверх.",
+    steps: [
+      "Каждая из 2¹⁰ цепочек равновероятна. Указываем шесть позиций герба.",
+      "C(10,6)·(1/2)¹⁰=210/1024",
+    ],
+    a: "0,2051",
+    trap: "Одного деления на 2¹⁰ недостаточно.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.3",
+    t: 3,
+    h: "Строгое большинство",
+    q: "В серии из двенадцати независимых бросков честной монеты считают гербы и решки. Как часто гербов окажется строго больше?",
+    steps: [
+      "Ничья занимает C(12,6)=924 из 4096 исходов. Остальные делятся поровну между двумя сторонами.",
+      "Гербов ≥ 7: (792+495+220+66+12+1)/4096=1586/4096",
+    ],
+    a: "0,3872",
+    trap: "Результат 6:6 не подходит.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.4",
+    t: 3,
+    h: "Сто бросков",
+    q: "Честную монету бросают сто раз независимо. Найдите вероятность получить от 40 до 60 гербов и от 30 до 70 гербов включительно. Сравните точный расчёт с приближением.",
+    steps: [
+      "Точная сумма от a до b равна Σ C(100,k)/2¹⁰⁰. Сравним с нормальной аппроксимацией без поправки на непрерывность.",
+      "np=50, √npq=5. а) Φ(2)−Φ(−2)=2·0,4772=0,9545 (точно по Бернулли 0,9648). б) 2Φ(4)≈0,99994",
+    ],
+    a: "Точно 0,9647998 и 0,99996784.",
+    trap: "При включённых границах поправка составляет по 0,5 в каждую сторону.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.5",
+    t: 3,
+    h: "Пять бросков",
+    q: "Игрок бросает мяч в корзину пять раз независимо, каждый раз с вероятностью успеха 0,6. Найдите шансы набрать ровно три попадания, попасть хотя бы в половине бросков и попасть не более двух раз.",
+    steps: [
+      "Для каждого k используем C(5,k)·0,6ᵏ·0,4⁵⁻ᵏ. Разбиваем шкалу на 0–2 и 3–5.",
+      "а) 10·0,216·0,16=0,3456. б) половина бросков = 2,5 → ≥ 3: 0,3456+5·0,6⁴·0,4 (0,2592)+0,6⁵ (0,07776)=0,68256. в) 1−0,68256",
+    ],
+    a: "а) 0,3456 б) 0,6826 в) 0,3174",
+    trap: "Половина нечётного числа не целая.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.6",
+    t: 3,
+    h: "Автобусы на линии",
+    q: "Каждый из десяти автобусов независимо выходит из строя за день с вероятностью 30 %. Какова вероятность, что сломаются ровно семь? Что в строю останется хотя бы один?",
+    steps: [
+      "Выбираем семь из десяти машин. Для второго вопроса проще исключить остановку всего парка.",
+      "а) C(10,7)0,3⁷ 0,7³=120·0,0002187·0,343. б) 1−P(все сломались)=1−0,3¹⁰",
+    ],
+    a: "а) 0,0090 б) 0,999994",
+    trap: "Хотя бы один исправный и хотя бы один сломанный — разные события.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.7",
+    t: 3,
+    h: "Шесть заключений",
+    q: "В учебной модели каждое из шести независимых заключений верно с вероятностью 0,85. Какова вероятность, что врач правильно поставит диагноз в большинстве случаев?",
+    steps: [
+      "Для k правильных ответов вес равен C(6,k)·0,85ᵏ·0,15⁶⁻ᵏ. Складываем три несовместных случая.",
+      "P(X≥4)=15·0,85⁴·0,15²+6·0,85⁵·0,15+0,85⁶=0,176177+0,399335+0,377150.",
+    ],
+    a: "0,9527",
+    trap: "Три правильных ответа дают только половину.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.8",
+    t: 3,
+    h: "Самый частый состав",
+    q: "Среди выпускников доля имеющих двойку равна 40 %. Семь выпускников выбирают независимо. Какое число учеников с двойкой наиболее вероятно и какова эта вероятность?",
+    steps: [
+      "Мода биномиального закона лежит между (n+1)p−1 и (n+1)p включительно.",
+      "2,8−0,6=2,2 ≤ m ≤ 3,2 → m=3. P=C(7,3)0,4³0,6⁴=35·0,064·0,1296",
+    ],
+    a: "m=3; 0,2903",
+    trap: "Ожидание 2,8 не может быть наблюдаемым количеством.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.9",
+    t: 3,
+    h: "Точность измерений",
+    q: "Прибор даёт точное показание с вероятностью 0,3. В лаборатории провели семь независимых измерений. Какова вероятность получить ровно четыре точных результата?",
+    steps: [
+      "Есть 35 способов выбрать четыре точных измерения. В остальных трёх прибор должен ошибиться.",
+      "C(7,4)0,3⁴ 0,7³=35·0,0081·0,343",
+    ],
+    a: "0,0972",
+    trap: "Все четыре удачи не обязаны идти подряд.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.10",
+    t: 3,
+    h: "Ночные наблюдения",
+    q: "Каждого проходящего ежа наблюдатель независимо замечает с вероятностью 0,1. Сколько ежей как минимум должно пройти, чтобы с вероятностью не ниже 0,99 он заметил хотя бы пять?",
+    steps: [
+      "Проще ограничить вероятность увидеть от нуля до четырёх ежей величиной 0,01. При добавлении испытаний шанс достичь пяти не убывает.",
+      "Найти минимальное n: P(X≥5)=1−Σ_{k≤4}C(n,k)0,1ᵏ0,9ⁿ⁻ᵏ ≥ 0,99. Перебор кодом: n=112 даёт <0,99, n=113 — ≥ 0,99 Точные хвосты при 112 и 113 равны 0,989877 и 0,990587.",
+    ],
+    a: "113",
+    trap: "Среднее np=5 не гарантирует 99 % надёжности.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.11",
+    t: 3,
+    h: "Очередность попыток",
+    q: "Иван и Пётр по очереди выполняют независимые попытки до первого успеха. Их шансы равны 0,2 и 0,3. Начинающего определяет честный жребий. С какой вероятностью Иван сделает больше попыток?",
+    steps: [
+      "После двух неудач с вероятностью 0,8·0,7=0,56 ситуация повторяется. Если начинает Иван, его шанс u удовлетворяет u=0,2+0,56u.",
+      "Если Иван первый: больше выстрелов у него только если он попал первым (при попадании Пётра выстрелов поровну): 0,2/(1−0,8·0,7)=0,2/0,44=0,4545. Если первый Пётр — у Ивана больше быть не может. С жребием: 0,5·0,4545",
+    ],
+    a: "С учётом жребия 5/22≈0,22727. При первом ходе Ивана 5/11.",
+    trap: "Сначала нужно учесть, кому достался первый ход.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.12",
+    t: 3,
+    h: "Обратная задача о моде",
+    q: "Сколько независимых бросков честной кости нужно запланировать, чтобы 55 было одним из наиболее вероятных значений числа выпавших пятёрок? Укажите все варианты.",
+    steps: [
+      "Подставим k=55 в условие (n+1)p−1≤k≤(n+1)p и умножим на шесть.",
+      "p=1/6: n/6−5/6 ≤ 55 ≤ n/6+1/6 → n≤335 и n≥329",
+    ],
+    a: "329 ≤ n ≤ 335",
+    trap: "На концах диапазона две моды. Для единственной моды подходят 330–334.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.13",
+    t: 3,
+    h: "Семёрка на паре костей",
+    q: "В каждом из семи независимых раундов бросают две честные кости. Найдите вероятности того, что сумма семь встретится ровно два раза и что она встретится хотя бы однажды.",
+    steps: [
+      "Для каждого значения первой кости существует единственное подходящее значение второй. В семи опытах считаем успехи с p=1/6.",
+      "P(сумма 7)=6/36=1/6. A: C(7,2)(1/6)²(5/6)⁵=0,2344. B: 1−(5/6)⁷=0,7209",
+    ],
+    a: "A 0,234; B 0,721",
+    trap: "Ровно два и хотя бы один — разные запросы.",
+    src: "Глава 5",
+  },
+  {
+    id: "5.14",
+    t: 3,
+    h: "Угаданные ответы",
+    q: "Студент независимо угадывает ответы на три вопроса. В каждом пять вариантов, один верный. Каков шанс получить зачёт, если нужны хотя бы два правильных ответа?",
+    steps: [
+      "В каждом вопросе шанс успеха 1/5. Сложим вероятности двух и трёх верных ответов.",
+      "p=0,2: C(3,2)0,2²·0,8+0,2³=0,096+0,008",
+    ],
+    a: "0,104",
+    trap: "Для двух ответов надо выбрать, какой вопрос решён неверно.",
+    src: "Глава 5",
+  },
+  {
+    id: "7.1",
+    t: 3,
+    h: "Чётная пара",
+    q: "В каждом из двух независимых раундов бросают две честные кости. X считает раунды с двумя чётными гранями. Найдите распределение, среднее и дисперсию X.",
+    steps: [
+      "Сначала найдём вероятность успеха в одном раунде. Затем применим формулу Бернулли для двух раундов.",
+      "В одном броске p=(1/2)²=1/4; X~Bin(2;1/4): P(0)=9/16, P(1)=6/16, P(2)=1/16. M=np=0,5; D=npq=2·(1/4)(3/4)=0,375",
+    ],
+    a: "M=0,5; D=0,375",
+    trap: "Обе чётные грани и чётная сумма — разные события.",
+    src: "Глава 7",
+  },
+  {
+    id: "7.2",
+    t: 3,
+    h: "До первого незнания",
+    q: "Экзаменатор задаёт вопросы до первого неверного ответа включительно. Студент независимо отвечает верно с вероятностью 0,9. Найдите закон и моду числа вопросов.",
+    steps: [
+      "Серия прекращается с вероятностью 1−0,9=0,1 на каждом шаге. Соседние члены ряда отличаются множителем 0,9.",
+      "X=k, если k−1 ответов верны, k-й неверен: P(X=k)=0,9ᵏ⁻¹·0,1 (геометрическое, p=0,1). Убывает по k, максимум при k=1 (0,1). M=10",
+    ],
+    a: "m=1",
+    trap: "Самое вероятное значение может быть далеко от среднего.",
+    src: "Глава 7",
+  },
+  {
+    id: "7.3",
+    t: 3,
+    h: "Редкие отказы",
+    q: "За смену каждый из тысячи элементов независимо отказывает с вероятностью 0,002. Найдите вероятность ровно трёх отказов и сравните с приближением Пуассона.",
+    steps: [
+      "Точно P=C(1000,3)·0,002³·0,998⁹⁹⁷≈0,18063. Для приближения заменим число отказов пуассоновской величиной.",
+      "Малая p и большое n → Пуассон, a=1000·0,002=2: e⁻²·2³/3!",
+    ],
+    a: "Точно ≈0,18063, по Пуассону ≈0,18045.",
+    trap: "Ответ Пуассона приближённый.",
+    src: "Глава 7",
+  },
+  {
+    id: "6.1",
+    t: 4,
+    h: "Ступеньки кубика",
+    q: "На честной кости выпало N очков. Составьте таблицу вероятностей, задайте F(x)=P(N<x) на всей прямой и найдите вероятность получить меньше пяти.",
+    steps: [
+      "В этой главе F(x)=P(X<x). Между соседними целыми считаем грани строго левее аргумента.",
+      "P(N=k)=1/6, k=1..6. F(x)=0 (x≤1); k/6 на (k, k+1]; 1 (x>6). P(N<5)=4/6",
+    ],
+    a: "2/3",
+    trap: "В точке 5 пятая грань ещё не включена.",
+    src: "Глава 6",
+  },
+  {
+    id: "6.2",
+    t: 4,
+    h: "Поиски окна",
+    q: "Карлсон помнит дом, но забыл нужное окно из пяти. Он осматривает комнаты в случайном порядке без повторов. Найдите закон, среднее и дисперсию числа осмотров, считая удачный.",
+    steps: [
+      "Представим порядок осмотра случайной перестановкой. Для каждого места нужного окна есть 4! вариантов остальных.",
+      "Нужное окно с равной вероятностью в любой позиции → P(X=k)=1/5, k=1..5. M=3; D=(1+4+9+16+25)/5−9",
+    ],
+    a: "M=3; D=2",
+    trap: "Повторные посещения дали бы геометрический закон.",
+    src: "Глава 6",
+  },
+  {
+    id: "6.3",
+    t: 4,
+    h: "Две монеты",
+    q: "Две честные монеты бросают независимо. Пусть X показывает число выпавших гербов. Чему равны математическое ожидание и стандартное отклонение X?",
+    steps: [
+      "Из четырёх равновероятных пар в двух ровно один герб. Вычисляем первый и второй моменты.",
+      "P(0)=1/4, P(1)=1/2, P(2)=1/4. M=1; E X²=0,5+1=1,5; D=0,5; σ=√0,5",
+    ],
+    a: "M=1; σ≈0,7071",
+    trap: "Стандартное отклонение равно корню из дисперсии.",
+    src: "Глава 6",
+  },
+  {
+    id: "6.4",
+    t: 4,
+    h: "Чистые марки",
+    q: "Из 18 марок семь чистые. Наугад достают три разные марки. Для числа чистых марок X найдите закон, ожидание, дисперсию, F(x)=P(X<x) и вероятность увидеть хотя бы одну чистую марку.",
+    steps: [
+      "Всего C(18,3)=816 троек. Доли накапливаем слева направо. Для дисперсии берём биномиальную формулу с поправкой (18−3)/(18−1).",
+      "P(k)=C(7,k)C(11,3−k)/816: 165, 385, 231, 35 (в 816-х). M=3·7/18=7/6; D=3·(7/18)(11/18)(15/17)=385/612. F: 0 | 165/816 (0<x≤1) | 550/816 (1<x≤2) | 781/816 (2<x≤3) | 1. P(X≥1)=1−165/816",
+    ],
+    a: "M=7/6; D=385/612; P=217/272",
+    trap: "Без возвращения разброс меньше, чем в независимой серии.",
+    src: "Глава 6",
+  },
+  {
+    id: "6.5",
+    t: 4,
+    h: "Монеты в кармане",
+    q: "В кармане четыре монеты по 5 копеек и две по 50. Их достают без возвращения до первой пятикопеечной. Найдите распределение числа извлечений, функцию распределения, ожидание и дисперсию.",
+    steps: [
+      "Перед последней монетой возможны ноль, одна или две крупные. Значения F(x)=P(X<x) меняются сразу после 1, 2 и 3.",
+      "P(1)=4/6=2/3; P(2)=(2/6)(4/5)=4/15; P(3)=(2/6)(1/5)=1/15. M=2/3+8/15+3/15=1,4; E X²=10/15+16/15+9/15=7/3; D=7/3−1,96=28/75. F: 0 | 2/3 | 14/15 | 1",
+    ],
+    a: "M=1,4; D=28/75≈0,373",
+    trap: "Четвёртой попытки быть не может.",
+    src: "Глава 6",
+  },
+  {
+    id: "6.6",
+    t: 4,
+    h: "Четыре исхода",
+    q: "Величина X принимает значения −1, 0, 1 и 2 с вероятностями 0,1, 0,2, 0,3 и 0,4 соответственно. Найдите её среднее и стандартное отклонение.",
+    steps: [
+      "Суммируем xᵢpᵢ и xᵢ²pᵢ отдельно. После вычитания квадрата среднего извлекаем корень.",
+      "M=−0,1+0+0,3+0,8=1; E X²=0,1+0+0,3+1,6=2; D=1",
+    ],
+    a: "M=1; σ=1",
+    trap: "Отрицательный исход даёт положительный вклад во второй момент.",
+    src: "Глава 6",
+  },
+  {
+    id: "6.7",
+    t: 4,
+    h: "Восстановление двух точек",
+    q: "У случайной величины два значения x₁<x₂. Меньшее выпадает с вероятностью 0,1. Известны среднее 1,9 и дисперсия 0,09. Восстановите оба значения и их вероятности.",
+    steps: [
+      "Второй вес равен 0,9. Для двух точек отклонения от среднего равны −p₂Δ и p₁Δ, где Δ=x₂−x₁.",
+      "D=0,1·0,9(x₂−x₁)²=0,09 → x₂−x₁=1. 0,1x₁+0,9(x₁+1)=1,9 → x₁=1",
+    ],
+    a: "x=1 (0,1), x=2 (0,9)",
+    trap: "Порядок значений определяет знак корня.",
+    src: "Глава 6",
+  },
+  {
+    id: "6.8",
+    t: 4,
+    h: "Промежуток между скачками",
+    q: "Показатель Y принимает значения 1, 3, 4, 7 с вероятностями 0,4, 0,2, 0,1, 0,3. Постройте F(y)=P(Y<y) и вычислите вероятность 2<Y<6.",
+    steps: [
+      "Накапливаем вероятности сразу после 1, 3, 4 и 7. На (1,3] функция равна 0,4, после 7 равна единице.",
+      "F: 0 (y≤1) | 0,4 | 0,6 (3<y≤4) | 0,7 (4<y≤7) | 1. P(2<Y<6)=P(3)+P(4)=0,2+0,1",
+    ],
+    a: "0,3",
+    trap: "В промежуток входят только две точки носителя.",
+    src: "Глава 6",
+  },
+  {
+    id: "6.15",
+    t: 4,
+    h: "Два уровня",
+    q: "Прибор показывает только 2 или 5,2. Среднее показание равно 3,7. Определите вероятности обоих значений и дисперсию показаний.",
+    steps: [
+      "Обозначим вероятность меньшего значения через p₁. У второго вес 1−p₁. Для дисперсии используем произведение весов и квадрат расстояния.",
+      "2p₁+5,2(1−p₁)=3,7 → p₁=1,5/3,2=15/32; p₂=17/32. D=p₁p₂·3,2²=(255/1024)·10,24",
+    ],
+    a: "15/32; 17/32; D=2,55",
+    trap: "Ближайшее к среднему значение имеет больший вес.",
+    src: "Глава 6",
+  },
+  {
+    id: "8.1",
+    t: 4,
+    h: "Квадрат координаты",
+    q: "Точка X равномерно выбрана между 0 и 2. Датчик записывает Y=X². Задайте функцию распределения Y на всей прямой.",
+    steps: [
+      "На положительном интервале квадрат возрастает. Для 0<y<4 благоприятный отрезок имеет длину √y из двух.",
+      "F_Y=P(X<√y)=√y/2 на (0;4], 0 при y≤0, 1 при y>4",
+    ],
+    a: "√y/2 на [0,4]. Делить на 5 здесь нельзя, длина исходного интервала равна 2.",
+    trap: "Отрицательная ветвь не входит в исходный интервал.",
+    src: "Глава 8",
+  },
+  {
+    id: "8.2",
+    t: 4,
+    h: "Синус угла",
+    q: ".",
+    steps: [
+      "Угол меняется от 0 до π/2, поэтому его синус проходит значения от 0 до 1 ровно один раз. Применяем g=f(x(y))·",
+      "sin монотонен на (0;π/2): x=arcsin y, x′=1/√(1−y²). g=(2/π)/√(1−y²), y∈(0;1)",
+    ],
+    a: "g(y)=2/(π√(1−y²)) на (0;1)",
+    trap: "x′(y)",
+    src: "Глава 8",
+  },
+  {
+    id: "8.3",
+    t: 4,
+    h: "Взвешенный квадрат",
+    q: "Величина X имеет плотность cos x на (0,π/2) и ноль вне интервала. Найдите математическое ожидание квадрата этой величины.",
+    steps: [
+      "Считаем E[X²] напрямую. Дважды применяем интегрирование по частям, сначала к x² и cos x, затем к x и sin x.",
+      "M=∫₀^{π/2}x²cos x dx=[x²sin x+2x cos x−2sin x]=π²/4−2",
+    ],
+    a: "(π²−8)/4≈0,467",
+    trap: "Квадрат ожидания здесь даст другое число.",
+    src: "Глава 8",
+  },
+  {
+    id: "8.4",
+    t: 4,
+    h: "Случайный куб",
+    q: "Длина ребра куба выбирается равномерно от 0 до 0,2 м. Каков средний объём куба в кубических метрах?",
+    steps: [
+      "Объём выражается как X³. Постоянная плотность равна 1/0,2=5, а первообразная x³ равна x⁴/4.",
+      "M[X³]=∫₀^{0,2}x³/0,2dx=0,2³/4=0,008/4",
+    ],
+    a: "0,002",
+    trap: "Среднее ребро в кубе занижает результат.",
+    src: "Глава 8",
+  },
+  {
+    id: "8.5",
+    t: 4,
+    h: "Знак измерения",
+    q: "У равномерной величины X среднее 1 и стандартное отклонение 3√3. Величина Y равна знаку X. Найдите её распределение, ожидание и дисперсию.",
+    steps: [
+      "Середина равномерного отрезка известна, длину находим через σ. Делим длины частей слева и справа от нуля на общую длину.",
+      "σ=(b−a)/√12 → b−a=18; (a+b)/2=1 → [−8;10]. P(Y=−1)=8/18=4/9, P(Y=1)=10/18=5/9. M=1/9; D=1−(1/9)²",
+    ],
+    a: "4/9 и 5/9; M=1/9; D=80/81",
+    trap: "Вероятность нуля равна нулю, поэтому Y²=1 почти наверное.",
+    src: "Глава 8",
+  },
+  {
+    id: "8.6",
+    t: 4,
+    h: "Площадь по измеренному радиусу",
+    q: "Измеренный радиус r моделируют нормальной величиной со средним 50 и дисперсией 0,25 без усечения. Найдите закон вычисленной площади Y=πr².",
+    steps: [
+      "Площадь неотрицательна. При y>0 событие Y≤y равносильно −√(y/π)≤r≤√(y/π). Дифференцируем разность двух функций распределения.",
+      "Пусть u=√(y/π). Тогда f(r)=2exp(−2(r−50)²)/√(2π), а |du/dy|=1/(2√(πy)).",
+    ],
+    a: "g(y)=[f(u)+f(−u)]/(2√(πy)) при y>0, иначе 0.",
+    trap: "В исходном разборе оставлена лишь положительная ветвь. Вторая крайне мала, но в точной нормальной модели присутствует.",
+    src: "Глава 8",
+  },
+  {
+    id: "8.7",
+    t: 4,
+    h: "Модуль нормальной ошибки",
+    q: "Ошибка X нормальна со средним 2 и дисперсией 1. В отчёт попадает только её модуль Y. Найдите плотность Y.",
+    steps: [
+      "Значение y>0 достигается при y и −y. Суммируем плотности обеих ветвей, вне положительного луча берём ноль.",
+      "Две обратные функции x=±y, |x′|=1: g=f(y)+f(−y)",
+    ],
+    a: "g(y)=[e^{−(y−2)²/2}+e^{−(y+2)²/2}]/√(2π), y>0",
+    trap: "Удвоение одной ветви работает только при симметрии относительно нуля.",
+    src: "Глава 8",
+  },
+  {
+    id: "8.8",
+    t: 4,
+    h: "Кубическое преобразование",
+    q: "Случайное число X равномерно между 0 и 1. После пересчёта получается Y=4X³. Определите плотность, среднее и дисперсию результата.",
+    steps: [
+      "На (0,1) преобразование возрастает от 0 до 4. Для моментов используем ∫₀¹xᵏdx=1/(k+1).",
+      "x=(y/4)^{1/3}, x′=(1/12)(y/4)^{−2/3}; g=(1/12)(4/y)^{2/3} на (0;4). M=4·(1/4)=1; E Y²=16·(1/7); D=16/7−1",
+    ],
+    a: "g=1/(3∛(4y²)); M=1; D=9/7",
+    trap: "Вне (0,4) плотность нулевая. Особенность в нуле интегрируема.",
+    src: "Глава 8",
+  },
+  {
+    id: "8.9",
+    t: 4,
+    h: "Линейная шкала",
+    q: "Функция распределения X равна нулю слева от 0, x²/4 на [0,2] и единице справа. Найдите ожидание и дисперсию показателя Y=2X+5.",
+    steps: [
+      "Дифференцируем F и интегрируем xf и x²f от 0 до 2. Затем используем E[aX+b]=aE[X]+b и D[aX+b]=a²D[X].",
+      "f=F′=x/2. M[X]=∫x²/2=4/3; E X²=∫x³/2=2; D_X=2−16/9=2/9. M_Y=2·4/3+5; D_Y=4·2/9",
+    ],
+    a: "M=23/3; D=8/9",
+    trap: "Сдвиг на пять не меняет разброс.",
+    src: "Глава 8",
+  },
+  {
+    id: "8.10",
+    t: 4,
+    h: "Две ветви параболы",
+    q: "На отрезке [−1,1] график плотности X соединяет точки (−1,0) и (1,1) прямым отрезком. Вне его плотность равна нулю. Найдите плотность Y=1−X².",
+    steps: [
+      "Значения Y лежат от 0 до 1. Для каждого внутреннего y складываем вклады двух корней с модулями производных.",
+      "y∈[0;1], x=±√(1−y), |x′|=1/(2√(1−y)). f(√)+f(−√)=[(1+√)+(1−√)]/2=1 → g=1/(2√(1−y)). Проверка: ∫₀¹g=1",
+    ],
+    a: "g(y)=1/(2√(1−y))",
+    trap: "Линейные части плотности взаимно уничтожаются. Вне (0,1) плотность Y равна нулю.",
+    src: "Глава 8",
+  },
+  {
+    id: "Р4.3",
+    t: 4,
+    h: "Шаман и склянки",
+    q: "Шаман открывает от одной до пяти склянок. Архив сообщает только сумму пяти вероятностей P(X≥1)+…+P(X≥5)=4, где X — число открытых склянок. Можно ли однозначно определить среднее X?",
+    steps: [
+      "В каждом опыте X=I(X≥1)+…+I(X≥5). Например, для трёх открытых склянок сумма равна 1+1+1+0+0.",
+      "Берём ожидания. Каждый индикатор имеет среднее, равное вероятности своего события.",
+    ],
+    a: "E[X]=Σᵢ₌₁…₅P(X≥i)=4.",
+    trap: "Пороговые события вложены, но линейность ожидания действует и для них.",
+    src: "Раздел 4 · реконструкция",
+  },
+];
+</script>
+
+<script>
+bank.push(
+  ...[
+    {
+      id: "6.9",
+      t: 5,
+      h: "Время до события",
+      q: "Время X до первого события имеет плотность e⁻ˣ при x>0 и нулевую на остальной прямой. Найдите ожидание и стандартное отклонение.",
+      steps: [
+        "Интегрируем по частям от 0 до ∞. Для Iₖ=∫xᵏe⁻ˣdx на этом луче получаем Iₖ=kIₖ₋₁, а I₀=1.",
+        "M=∫xe⁻ˣdx=1; E X²=∫x²e⁻ˣdx=2; D=2−1=1",
+      ],
+      a: "M=1; σ=1",
+      trap: "Второй момент отличается от дисперсии.",
+      src: "Глава 6",
+    },
+    {
+      id: "6.10",
+      t: 5,
+      h: "Линейный участок",
+      q: "Непрерывная величина имеет функцию распределения, равную нулю до 0, Cx на [0,20] и единице после 20. Найдите C и плотность на всей прямой.",
+      steps: [
+        "На всём отрезке функция распределения непрерывна. Значение в его правом конце совпадает с полной вероятностью.",
+        "Непрерывность в 20: 20C=1; f=F′=C на (0;20)",
+      ],
+      a: "C=0,05; f=0,05 на (0;20)",
+      trap: "Вне отрезка плотность нулевая.",
+      src: "Глава 6",
+    },
+    {
+      id: "6.11",
+      t: 5,
+      h: "Параболическая плотность",
+      q: "Плотность X равна C(3x−x²) между 0 и 3 и нулю вне этого интервала. Восстановите константу, функцию распределения, среднее и дисперсию.",
+      steps: [
+        "Нормируем интеграл. Для F берём первообразную от 0 до x, слева продолжаем нулём, справа единицей. Для второго момента интегрируем x²f(x).",
+        "∫₀³(3x−x²)=13,5−9=4,5 → C=2/9. F=x²/3−2x³/27 на [0;3]. Симметрия относительно 1,5 → M=1,5; E X²=(2/9)(3·81/4−243/5)=2,7; D=2,7−2,25",
+      ],
+      a: "C=2/9; M=1,5; D=9/20",
+      trap: "Симметрия определяет среднее, но для разброса нужен ещё один момент.",
+      src: "Глава 6",
+    },
+    {
+      id: "6.12",
+      t: 5,
+      h: "Ширина единица",
+      q: "Измеренная масса равномерно распределена от 1,5 до 2,5 кг. Найдите среднее значение и стандартное отклонение в килограммах.",
+      steps: [
+        "У равномерного закона среднее — середина, дисперсия — квадрат длины, делённый на 12.",
+        "M=(1,5+2,5)/2; D=1/12; σ=1/√12",
+      ],
+      a: "M=2; σ=√3/6≈0,2887",
+      trap: "Сдвиг отрезка не меняет разброс.",
+      src: "Глава 6",
+    },
+    {
+      id: "6.13",
+      t: 5,
+      h: "Отрицательная граница",
+      q: "Точку выбирают равномерно между −1 и 0,5. Выпишите плотность и функцию распределения и укажите, как построить оба графика.",
+      steps: [
+        "График плотности — прямоугольник высоты 1/1,5. График F соединяет (−1,0) и (0,5,1) и продолжается горизонтальными лучами.",
+        "Длина 1,5 → f=2/3 на (−1;0,5); F=(x+1)·2/3=2x/3+2/3 на [−1;0,5]; 0 слева, 1 справа",
+      ],
+      a: "f=2/3; F=2x/3+2/3",
+      trap: "У наклонного участка есть свободный член.",
+      src: "Глава 6",
+    },
+    {
+      id: "6.14",
+      t: 5,
+      h: "Постоянная плотность",
+      q: "Величина имеет плотность 1/3 при 0<x<3, вне интервала плотность нулевая. Вычислите среднее и стандартное отклонение.",
+      steps: [
+        "Распознаём равномерный закон ширины 3. Берём полусумму концов и квадрат длины, делённый на 12.",
+        "U[0;3]: M=1,5; D=9/12=3/4",
+      ],
+      a: "M=1,5; σ=√3/2≈0,866",
+      trap: "Плотность 1/3 не равна вероятности отдельной точки.",
+      src: "Глава 6",
+    },
+    {
+      id: "7.4",
+      t: 5,
+      h: "Ошибка округления",
+      q: "Прибор округляет до ближайшего деления с шагом 0,2. Положение истинного значения внутри деления равномерно. Каковы вероятности абсолютной ошибки меньше 0,04 и больше 0,05?",
+      steps: [
+        "Шаг 0,2 даёт подписанную ошибку от −0,1 до 0,1. При взятии модуля обе половины складываются.",
+        "|ошибка| — равномерна на [0; 0,1]. а) 0,04/0,1; б) (0,1−0,05)/0,1",
+      ],
+      a: "а) 0,4; б) 0,5",
+      trap: "Максимум модуля равен половине шага.",
+      src: "Глава 7",
+    },
+    {
+      id: "7.5",
+      t: 5,
+      h: "Скачок стрелки",
+      q: "Минутная стрелка движется скачками в конце каждой минуты. На часы смотрят в равномерный момент. Какова вероятность ошибки не более 20 секунд при показе завершённых минут и при округлении до ближайшей минуты?",
+      steps: [
+        "Пусть t секунд прошло после последнего скачка. В первом режиме ошибка t, во втором min(t,60−t).",
+        "Два прочтения. Первое: ошибка — расстояние до ближайшего деления, X~U(0;60): P(0<X<20)+P(40<X<60)=40/60. Если часы показывают только уже прошедшую минуту (отстают на t∈[0;60)), то t≤20: 1/3",
+      ],
+      a: "2/3; 1/3 при «отставании»",
+      trap: "Физическое отставание часов и округление дают разные ответы.",
+      src: "Глава 7",
+    },
+    {
+      id: "7.6",
+      t: 5,
+      h: "Длина детали",
+      q: "Длина детали нормальна со средним 50 мм. Диапазон 32–68 мм принят равным среднему плюс-минус три стандартных отклонения. Найдите шансы превысить 55 мм и получить менее 40 мм.",
+      steps: [
+        "Полуширину диапазона делим на три. Для таблицы здесь Φ(z)=P(0<Z<z) при z>0.",
+        "Правило 3σ: 18=3σ → σ=6. а) 0,5−Φ(5/6)=0,5−0,2977. б) 0,5−Φ(10/6)=0,5−0,4522",
+      ],
+      a: "а) 0,202; б) 0,048",
+      trap: "Границы трёх сигм не являются абсолютными пределами.",
+      src: "Глава 7",
+    },
+    {
+      id: "7.7",
+      t: 5,
+      h: "Контроль диаметра",
+      q: "Отклонение диаметра от нормы имеет нормальный закон со средним 0 и σ=0,4 мм. При модуле отклонения меньше 0,7 мм шарик годен. Сколько годных ожидается среди ста?",
+      steps: [
+        "Переводим допуск в единицы σ. Используем симметрию и табличную площадь от 0 до 1,75.",
+        "P=2Φ(0,7/0,4)=2Φ(1,75)=2·0,4599=0,92; 100·0,92",
+      ],
+      a: "0,92 → ≈ 92 шт.",
+      trap: "Для среднего числа годных достаточно линейности ожидания.",
+      src: "Глава 7",
+    },
+    {
+      id: "7.8",
+      t: 5,
+      h: "Последний работающий элемент",
+      q: "Три элемента работают независимо. Срок каждого показателен со средним 750 часов. Устройство работает, пока жив хотя бы один элемент. С какой вероятностью оно остановится между 450 и 600 часами?",
+      steps: [
+        "Для каждого элемента вероятность отказа к t равна 1−exp(−t/750). Устройство остановится, когда откажут все три.",
+        "Время устройства = max трёх: F(t)=(1−e⁻ᵗ⁄⁷⁵⁰)³. F(600)=0,5507³=0,1670; F(450)=0,4512³=0,0919; разность",
+      ],
+      a: "0,0751",
+      trap: "При последовательном соединении считали бы минимум.",
+      src: "Глава 7",
+    },
+    {
+      id: "7.9",
+      t: 5,
+      h: "Время обнаружения",
+      q: "Время до обнаружения сигнала имеет показательный закон со средним 10 секунд. Найдите вероятность, что сигнал заметят между пятой и пятнадцатой секундами.",
+      steps: [
+        "Интенсивность — обратное среднее. Из вероятности ждать дольше 5 секунд вычитаем вероятность ждать дольше 15.",
+        "λ=0,1: F(15)−F(5)=e⁻⁰˙⁵−e⁻¹˙⁵=0,6065−0,2231",
+      ],
+      a: "0,3834",
+      trap: "Параметр λ измеряется в обратных секундах.",
+      src: "Глава 7",
+    },
+    {
+      id: "Р4.6",
+      t: 6,
+      h: "Парадокс Симпсона",
+      q: "В двух группах по 50 наблюдений наклоны регрессий Y на X положительны, причём во второй больше. Общий наклон отрицателен. Приведите пример, опишите диаграмму, объясните возможную причину и запишите одно уравнение для обеих групп.",
+      steps: [
+        "Возьмём по 25 повторов точек (0,8), (1,9) в первой группе и (4,1), (5,3) во второй. Наклоны равны 1 и 2. Облака расположены слева вверху и справа внизу. Изобразить похожие данные можно в разделе теории.",
+        "Средние равны 2,5 и 5,25. На четырёх точках Σxy=28, поэтому Σ(x−x̄)(y−ȳ)=28−4·2,5·5,25=−24,5. Σ(x−x̄)²=17. Общий наклон −24,5/17.",
+      ],
+      a: "При D=1 во второй группе Ŷ=8+X−15D+DX. Например, у опытных учеников выше стартовый балл, а новички занимаются больше и быстрее прибавляют.",
+      trap: "Коэффициент при D сдвигает уровень. Разницу наклонов задаёт взаимодействие DX. Пример не доказывает причинность.",
+      src: "Раздел 4",
+    },
+    {
+      id: "Р4.7",
+      t: 6,
+      h: "Рейтинг маршрутов и OVB",
+      q: "В модели с константой рейтинг объясняют сначала качеством разметки map_quality, затем добавляют landmarks_n и rent_cost. Объясните, почему меняются константа и наклон, как ведёт себя R², что меняется после стандартизации X и что даст добавление ста шумовых колонок. Для иллюстрации примите полный наклон 0,4, коэффициент при достопримечательностях 0,2 и наклон их регрессии на разметку 1,5 при фиксированной аренде.",
+      steps: [
+        "При исключении достопримечательностей получим 0,4+0,2·1,5=0,7. Общая формула OVB даёт bкор=bполн+cδ. Константа ȳ−Σbⱼx̄ⱼ меняется с коэффициентами. На тех же строках минимум RSS не увеличится, ведь новый коэффициент можно положить нулём.",
+        "R²=1−RSS/TSS не убывает. При Z=(X−x̄)/s новый наклон bs показывает изменение за одно стандартное отклонение, константа равна ȳ. Прогнозы, R², общий F и t и p наклонов сохраняются. Проверка константы меняется.",
+      ],
+      a: "Для ста истинных нулевых гипотез при корректном уровне 0,05 ожидается 100·0,05=5 ложных находок. Сравните скорректированный R², AIC, BIC и ошибку на отложенных данных.",
+      trap: "Изменение наклона не доказывает причинность. Числа иллюстративные, качество на тесте может как вырасти, так и упасть.",
+      src: "Раздел 4",
+    },
+    {
+      id: "Р4.8",
+      t: 7,
+      h: "Валинор и цены жилья",
+      q: "В Валиноре хребет отделяет часть городов от столицы, а телепорт сокращает дорогу. Предложите гипотезу о ценах жилья и определите, как её проверять. В учебной паре городов расстояния до столицы равны 10 и 30 км, время в пути 80 и 20 минут, цены 60 и 90 единиц.",
+      steps: [
+        "По расстоянию наклон (90−60)/(30−10)=1,5. По времени он равен (90−60)/(20−80)=−0,5. Постройте две диаграммы рассеяния и отметьте стороны хребта цветом.",
+        "Возможная гипотеза — доступ к рабочим местам и инфраструктуре связан с более высокой ценой. Сопоставьте время, цену поездки, число пересадок, железнодорожные рейсы, долю маятниковых мигрантов и поток по модели pop₁·pop₂/d².",
+      ],
+      a: "В учебной паре ближе по времени второй город. Для всей выборки сравните ошибки прогноза при одинаковом наборе контролей.",
+      trap: "Две точки служат иллюстрацией. Реальный знак связи требует исходных данных.",
+      src: "Раздел 4",
+    },
+  ],
+);
+const legacy = [
+  [
+    "тервер",
+    () => {
+      const pr = pk([0.01, 0.02, 0.05, 0.1, 0.2]),
+        tp = pk([0.9, 0.95, 0.99]),
+        fp = pk([0.02, 0.05, 0.1]),
+        pa = pr * tp + (1 - pr) * fp,
+        a = (pr * tp) / pa;
+      return {
+        q: `Доля виновных ${pr}. Оракул указывает на виновного с вероятностью ${tp}, на невиновного — с вероятностью ${fp}. Найдите P(виновен | оракул указал).`,
+        a,
+        s: `P(указал)=${pr}·${tp}+${(1 - pr).toFixed(2)}·${fp}=${f3(pa)}; ответ ${pr}·${tp}/${f3(pa)}=${f3(a)}`,
+      };
+    },
+  ],
+  [
+    "тервер",
+    () => {
+      const n = ri(5, 12),
+        p = pk([0.2, 0.3, 0.4, 0.5]),
+        k = ri(1, 3);
+      let s0 = 0;
+      for (let i = 0; i < k; i++) s0 += C(n, i) * p ** i * (1 - p) ** (n - i);
+      const a = 1 - s0;
+      return {
+        q: `Вероятность успеха ${p}, независимых испытаний ${n}. Найдите P(не менее ${k} успехов).`,
+        a,
+        s: `1−Σ_{i&lt;${k}} C(${n},i)·${p}^i·${(1 - p).toFixed(1)}^(${n}−i)=${f3(a)}`,
+      };
+    },
+  ],
+  [
+    "тервер",
+    () => {
+      const N = ri(4, 9),
+        M = ri(2, N - 1),
+        s = ri(2, N + M - 1),
+        g = (x) => (x > 0 ? (x * x) / 2 : 0),
+        A = g(s) - g(s - N) - g(s - M) + g(s - N - M),
+        a = A / (N * M);
+      return {
+        q: `B~U(0,${N}), T~U(0,${M}) независимы. Найдите P(B+T&lt;${s}).`,
+        a,
+        s: `Площадь части прямоугольника ${N}×${M} под прямой b+t=${s}: A=g(${s})−g(${s - N})−g(${s - M})+g(${s - N - M})=${A}; P=A/${N * M}=${f3(a)}`,
+      };
+    },
+  ],
+  [
+    "тервер",
+    () => {
+      const n = pk([4, 6, 8, 10]),
+        s = ri(3, 2 * n - 1);
+      let c = 0;
+      for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) if (i + j >= s) c++;
+      return {
+        q: `Два честных кубика с гранями 1…${n}. Найдите P(сумма ≥ ${s}).`,
+        a: c / (n * n),
+        s: `По строкам ${Array.from({ length: n }, (_, i) => Math.max(0, n - Math.max(1, s - i - 1) + 1)).join("+")} = ${c} благоприятных пар из ${n * n} → ${f3(c / (n * n))}`,
+      };
+    },
+  ],
+  [
+    "тервер",
+    () => {
+      const m = ri(3, 5);
+      let cur = 1,
+        t = [],
+        sm = 1;
+      for (let i = 2; i <= m; i++) {
+        cur = Math.max(0.05, cur - ri(1, 4) * 0.05);
+        t.push(cur.toFixed(2));
+        sm += cur;
+      }
+      return {
+        q: `X принимает значения 1…${m}. P(X≥2..${m}) = ${t.join(", ")}. Найдите E[X].`,
+        a: sm,
+        s: `E[X]=ΣP(X≥i), i=1..${m}, P(X≥1)=1 → 1+${t.join("+")} → ${f3(sm)}`,
+      };
+    },
+  ],
+  [
+    "тервер",
+    () => {
+      const p = pk([0.1, 0.2, 0.25, 0.4]),
+        k = ri(2, 5),
+        a = 1 - (1 - p) ** k;
+      return {
+        q: `Вероятность успеха независимой попытки ${p}. Найдите вероятность успеха не позже ${k}-й попытки.`,
+        a,
+        s: `1−(1−${p})^${k}=${f3(a)}; (E числа попыток = 1/p = ${f3(1 / p)})`,
+      };
+    },
+  ],
+  [
+    "стат",
+    () => {
+      const mu = ri(50, 100),
+        sd = ri(5, 15),
+        z1 = pk([-1, -0.5, 0]),
+        z2 = pk([0.5, 1, 1.5, 2]),
+        a = Phi(z2) - Phi(z1);
+      return {
+        q: `X~N(${mu}, ${sd}²). Найдите P(${mu + z1 * sd} &lt; X &lt; ${mu + z2 * sd}).`,
+        a,
+        s: `z₁=(${mu + z1 * sd}−${mu})/${sd}=${z1}, z₂=(${mu + z2 * sd}−${mu})/${sd}=${z2}: Φ(${z2})−Φ(${z1})=${f3(a)}`,
+      };
+    },
+  ],
+  [
+    "стат",
+    () => {
+      const mx = ri(2, 8),
+        my = ri(10, 30),
+        v = ri(2, 9),
+        c = ri(1, 2 * v),
+        x0 = mx + ri(1, 4),
+        b = c / v,
+        a = my + b * (x0 - mx);
+      return {
+        q: `x̄=${mx}, ȳ=${my}, Var(X)=${v}, Cov(X,Y)=${c}. Прогноз ŷ при x=${x0} по МНК.`,
+        a,
+        s: `b₁=${c}/${v}=${f3(b)}; b₀=${my}−b₁·${mx}=${f3(my - b * mx)}; ŷ=${f3(my - b * mx)}+${f3(b)}·${x0}=${f3(a)}`,
+      };
+    },
+  ],
+  [
+    "стат",
+    () => {
+      const vx = ri(4, 16),
+        vy = ri(9, 25),
+        c = ri(1, Math.floor(0.9 * Math.sqrt(vx * vy))),
+        r = c / Math.sqrt(vx * vy);
+      return {
+        q: `Var(X)=${vx}, Var(Y)=${vy}, Cov(X,Y)=${c}. Найдите R² парной регрессии Y на X.`,
+        a: r * r,
+        s: `r=${c}/√(${vx}·${vy})=${f3(r)}; R²=r²=${f3(r * r)}`,
+      };
+    },
+  ],
+  [
+    "экон",
+    () => {
+      const b = ri(1, 5),
+        c = ri(2, 10),
+        a0 = ri(50, 120) + b * c,
+        P = (a0 + b * c) / (2 * b),
+        pr = (P - c) * (a0 - b * P);
+      return {
+        q: `Спрос Q=${a0}−${b}P, издержки на единицу ${c}. Найдите максимальную прибыль монополиста.`,
+        a: pr,
+        s: `P*=(${a0}+${b}·${c})/(2·${b})=${f3(P)}; прибыль=(P−c)(a−bP)=${f3(pr)}`,
+      };
+    },
+  ],
+  [
+    "экон",
+    () => {
+      const N = ri(200, 600),
+        A = ri(10, 30),
+        d1 = pk([3, 4, 5]),
+        d2 = pk([1, 2]),
+        k = ri(300, 1200),
+        p1 = (N * A) / (2 + d1) - k,
+        p2 = (N * A) / (2 + d2) - 2 * k;
+      return {
+        q: `${N} жителей платят A/(2+d), A=${A}. Один фонтан: все на расстоянии ${d1}; два: все на расстоянии ${d2}; фонтан стоит ${k}. Выберите строго из этих двух схем. Какова максимальная прибыль?`,
+        a: Math.max(p1, p2),
+        s: `1 фонтан: ${N}·${A}/(2+${d1})−${k}=${f3(p1)}; 2 фонтана: ${N}·${A}/(2+${d2})−2·${k}=${f3(p2)}; берём максимум`,
+      };
+    },
+  ],
+  [
+    "стат",
+    () => {
+      const xb = ri(20, 80),
+        s = ri(4, 12),
+        n = pk([25, 36, 49, 64, 100]),
+        h = (1.96 * s) / Math.sqrt(n);
+      return {
+        q: `Выборка n=${n}, x̄=${xb}, s=${s}. Верхняя граница 95% ДИ для среднего (z=1,96).`,
+        a: xb + h,
+        s: `x̄+1,96·s/√n=${xb}+1,96·${s}/√${n}=${xb}+${f3(h)}=${f3(xb + h)}`,
+      };
+    },
+  ],
+  [
+    "стат",
+    () => {
+      const m0 = ri(50, 100),
+        sg = ri(5, 15),
+        n = pk([16, 25, 36, 49, 64, 100]),
+        xb = m0 + pk([1, 2, 3]),
+        z = (xb - m0) / (sg / Math.sqrt(n)),
+        a = 2 * (1 - Phi(Math.abs(z)));
+      return {
+        q: `H₀: μ=${m0}, σ=${sg} известна, n=${n}, x̄=${xb}. p-value двустороннего z-теста.`,
+        a,
+        s: `z=(${xb}−${m0})/(${sg}/√${n})=${f3(z)}; p=2(1−Φ(|z|))=${f3(a)}`,
+      };
+    },
+  ],
+  [
+    "данные",
+    () => {
+      const TP = ri(20, 90),
+        FP = ri(5, 40),
+        FN = ri(5, 40),
+        TN = ri(50, 200),
+        P = TP / (TP + FP),
+        R = TP / (TP + FN),
+        F = (2 * P * R) / (P + R);
+      return {
+        q: `TP=${TP}, FP=${FP}, FN=${FN}, TN=${TN}. Найдите F1.`,
+        a: F,
+        s: `Precision=${TP}/${TP + FP}=${f3(P)}, Recall=${TP}/${TP + FN}=${f3(R)}, F1=2PR/(P+R)=${f3(F)}; Accuracy=${f3((TP + TN) / (TP + FP + FN + TN))}`,
+      };
+    },
+  ],
+  [
+    "данные",
+    () => {
+      const vx = ri(2, 9),
+        vy = ri(2, 9),
+        c = ri(-2, 2),
+        a = ri(2, 4),
+        b = ri(1, 4);
+      return {
+        q: `Var(X)=${vx}, Var(Y)=${vy}, Cov(X,Y)=${c}. Найдите Var(${a}X−${b}Y).`,
+        a: a * a * vx + b * b * vy - 2 * a * b * c,
+        s: `${a * a}·${vx}+${b * b}·${vy}−2·${a}·${b}·${c}=${a * a * vx + b * b * vy - 2 * a * b * c}`,
+      };
+    },
+  ],
+];
+const models = [
+  [
+    0,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.01",
+      t: 0,
+      src: "Адаптация · Шень № 8, 33",
+      h: "Очередь с известным концом",
+      q: `В случайной очереди из ${fmt(n)} человек стоят Аня и Борис. Известно, что Борис не последний. Какова вероятность, что Аня первая?`,
+      steps: [
+        `Последняя позиция равномерно распределена между ${fmt(n - 1)} людьми. Чтобы Аня не оказалась там, остаётся ${fmt(n - 2)} возможностей.`,
+        `Если Аня не последняя, на её долю приходится одно из ${fmt(n - 1)} свободных мест. Перемножаем ${fmt(n - 2)}/${fmt(n - 1)} и 1/${fmt(n - 1)}.`,
+      ],
+      a: (n - 2) / (n - 1) ** 2,
+      trap: "Исключение Бориса с последней позиции увеличивает шанс Ани оказаться там.",
+    }),
+  ],
+  [
+    0,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.02",
+      t: 0,
+      src: "Адаптация · Шень № 9, 11",
+      h: "Гласные в шифре",
+      q: `Код составляют из ${fmt(n)} различных символов, среди которых три гласные. Все перестановки равноправны. С какой вероятностью ни одна пара гласных не окажется рядом?`,
+      steps: [
+        `Сначала расставим ${fmt(n - 3)} согласных. Между ними и по краям есть ${fmt(n - 2)} промежутков. Занимаем три разных.`,
+        `Выбор позиций гласных равномерен. Получаем C(${fmt(n - 2)},3)/C(${fmt(n)},3)=${fmt(C(n - 2, 3))}/${fmt(C(n, 3))}.`,
+      ],
+      a: C(n - 2, 3) / C(n, 3),
+      trap: "Промежутки с краёв тоже подходят.",
+    }),
+  ],
+  [
+    0,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.03",
+      t: 0,
+      src: "Адаптация · Шень № 14, 26",
+      h: "Цифры пропуска",
+      q: `На пропуске ${fmt(n)} независимых цифр от 0 до 9. Найдите вероятность увидеть и ноль, и единицу хотя бы по разу.`,
+      steps: [
+        `Каждой заданной цифры нет с вероятностью 0,9^${fmt(n)}. Обеих нет с вероятностью 0,8^${fmt(n)}.`,
+        `Вычитаем два пропуска, возвращаем пересечение. 1−2·0,9^${fmt(n)}+0,8^${fmt(n)}.`,
+      ],
+      a: 1 - 2 * 0.9 ** n + 0.8 ** n,
+      trap: "События наличия двух цифр зависимы.",
+    }),
+  ],
+  [
+    0,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.04",
+      t: 0,
+      src: "Адаптация · Шень № 123",
+      h: "Письма без совпадений",
+      q: `Каждое из ${fmt(n)} разных писем случайно вложили в один из ${fmt(n)} подписанных конвертов без повторов. Каков шанс, что ни одно письмо не дошло по адресу?`,
+      steps: [
+        `Закрепим j совпадений. Выбор конвертов и размещение остатка дают C(${fmt(n)},j)·(${fmt(n)}−j)! вариантов из ${fmt(n)}!, то есть вклад 1/j!.`,
+        `По включениям и исключениям суммируем (−1)ʲ/j! от j=0 до ${fmt(n)}. Получаем ${fmt(der(n))} подходящих перестановок из ${fmt(fac(n))}.`,
+      ],
+      a: der(n) / fac(n),
+      trap: "Приближение 1/e не точно для конечного числа писем.",
+    }),
+  ],
+  [
+    0,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.05",
+      t: 0,
+      src: "Адаптация · Шень № 122–123",
+      h: "Ровно два адресата",
+      q: `Из ${fmt(n)} писем, равномерно разложенных по разным подписанным конвертам, ровно два должны совпасть с адресами. Найдите вероятность.`,
+      steps: [
+        `Выбираем две верные позиции C(${fmt(n)},2)=${fmt(C(n, 2))} способами. Для остальных нужны перестановки без совпадений.`,
+        `Для r=${fmt(n - 2)} таких перестановок Dᵣ=r!Σⱼ₌₀…ᵣ(−1)ʲ/j!=${fmt(der(n - 2))}. Делим ${fmt(C(n, 2))}·${fmt(der(n - 2))} на ${fmt(fac(n))}.`,
+      ],
+      a: (C(n, 2) * der(n - 2)) / fac(n),
+      trap: "Произвольная перестановка остатка может дать третье совпадение.",
+    }),
+  ],
+  [
+    1,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.06",
+      t: 1,
+      src: "Адаптация · Гмурман № 105",
+      h: "Две проверки одной партии",
+      q: `Равновероятно выбирают одну из трёх партий по 20 датчиков. В них исправны 20, 15 и ${fmt(n)} датчиков. Два раза из выбранной партии достают случайный датчик с возвращением. Оба исправны. Каков шанс выбора третьей партии?`,
+      steps: [
+        `Условные вероятности двух удач равны 1, (15/20)² и (${fmt(n)}/20)². Общий вес 1/3 сокращается.`,
+        `После умножения на 400 веса равны 400, 225 и ${fmt(n * n)}. Третью долю делим на сумму ${fmt(625 + n * n)}.`,
+      ],
+      a: (n * n) / (625 + n * n),
+      trap: "Повторно выбирают датчик из той же партии.",
+    }),
+  ],
+  [
+    1,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.07",
+      t: 1,
+      src: "Адаптация · Гмурман № 102",
+      h: "Два проверяющих",
+      q: `Первая экспертка получает долю ${fmt(p)} всех заведомо качественных отчётов, вторая — остальные. Они одобряют такой отчёт с вероятностями 0,90 и 0,98. Случайный качественный отчёт одобрен. Какова вероятность, что его читала первая?`,
+      steps: [
+        `Совместные вероятности одобрения и назначения равны ${fmt(p)}·0,9=${fmt(p * 0.9)} и ${fmt(q)}·0,98=${fmt(q * 0.98)}.`,
+        `Нормируем первый вклад, делим ${fmt(p * 0.9)} на ${fmt(p * 0.9 + q * 0.98)}.`,
+      ],
+      a: (p * 0.9) / (p * 0.9 + q * 0.98),
+      trap: "Уже известно, что отчёт качественный. Частота брака не нужна.",
+    }),
+  ],
+  [
+    1,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.08",
+      t: 1,
+      src: "Адаптация · Гмурман № 101, 103",
+      h: "Два сигнала подряд",
+      q: `Файл приходит с одного из трёх серверов с вероятностями 0,5, 0,3 и 0,2. Вероятности успешной доставки одной копии равны ${fmt(p)}, 0,8 и 0,9. При фиксированном сервере попытки независимы. Первая копия пришла, вторая нет. Найдите вероятность второго сервера.`,
+      steps: [
+        `Вероятности наблюдения по ветвям равны ${fmt(p)}·${fmt(q)}, 0,8·0,2 и 0,9·0,1.`,
+        `Веса равны ${fmt(p * q * 0.5)}, 0,048 и 0,018. Делим 0,048 на их сумму ${fmt(p * q * 0.5 + 0.066)}.`,
+      ],
+      a: 0.048 / (p * q * 0.5 + 0.066),
+      trap: "Порядок наблюдений задан. Не нужно удваивать вероятность.",
+    }),
+  ],
+  [
+    1,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.09",
+      t: 1,
+      src: "Адаптация · Шень № 34",
+      h: "Фильтр по делимости",
+      q: `Из целых чисел от 1 до ${fmt(m * 10)} случайно выбирают число. Известно, что оно делится на три. С какой вероятностью оно делится на два, но не на четыре?`,
+      steps: [
+        `После фильтра остаётся ⌊${fmt(m * 10)}/3⌋=${fmt(floor((m * 10) / 3))} чисел. Нужны кратные шести, кроме кратных двенадцати.`,
+        `Искомое количество равно ⌊${fmt(m * 10)}/6⌋−⌊${fmt(m * 10)}/12⌋=${fmt(floor((m * 10) / 6) - floor((m * 10) / 12))}. Делим на число оставшихся.`,
+      ],
+      a: (floor((m * 10) / 6) - floor((m * 10) / 12)) / floor((m * 10) / 3),
+      trap: "Конец диапазона может обрезать период.",
+    }),
+  ],
+  [
+    1,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.10",
+      t: 1,
+      src: "Адаптация · Шень № 35",
+      h: "Рекорд на очередном шаге",
+      q: `У ${fmt(n + 1)} последовательных заявок независимые оценки из одного непрерывного закона. Первая пока лучшая среди первых ${fmt(n)}. Какова вероятность, что она сохранит лидерство после последней заявки?`,
+      steps: [
+        `Обозначим лидерство после r оценок через Aᵣ. По симметрии P(Aᵣ)=1/r, совпадений почти наверное нет.`,
+        `A_${fmt(n + 1)} влечёт A_${fmt(n)}. Поэтому P(A_${fmt(n + 1)}∣A_${fmt(n)})=(1/${fmt(n + 1)})/(1/${fmt(n)}).`,
+      ],
+      a: n / (n + 1),
+      trap: "Текущий рекорд уже прошёл отбор, это не обычная пара заявок.",
+    }),
+  ],
+  [
+    2,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.11",
+      t: 2,
+      src: "Адаптация · Гмурман № 35–36",
+      h: "Ближе к соседу",
+      q: `Две точки независимо равномерны на [0,1]. Какова вероятность, что зазор между ними меньше ${fmt(k)} расстояний от нуля до ближайшей из них?`,
+      steps: [
+        `Обозначим меньшую координату x, большую y. В треугольнике 0<x<y<1 нас интересует y−x<${fmt(k)}x.`,
+        `Неподходящая область y≥${fmt(k + 1)}x имеет площадь 1/(2·${fmt(k + 1)}). Делим на 1/2 и вычитаем из 1.`,
+      ],
+      a: 1 - 1 / (k + 1),
+      trap: "Упорядоченная пара равномерна на треугольнике, его площадь не единица.",
+    }),
+  ],
+  [
+    2,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.12",
+      t: 2,
+      src: "Адаптация · Гмурман № 37–38",
+      h: "Условный зазор",
+      q: `Два момента независимы и равномерны в течение часа. Известно, что разница больше ${fmt(k * 5)} минут. С какой вероятностью она превысит ${fmt(n * 5)} минут?`,
+      steps: [
+        `Для зазора больше w остаются два треугольника, общая площадь (60−w)².`,
+        `Более строгое событие вложено в первое. Делим (60−${fmt(n * 5)})² на (60−${fmt(k * 5)})².`,
+      ],
+      a: ((60 - n * 5) / (60 - k * 5)) ** 2,
+      trap: "После получения информации площадь знаменателя уменьшается.",
+    }),
+  ],
+  [
+    2,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.13",
+      t: 2,
+      src: "Адаптация · Гмурман № 40",
+      h: "Длиннейший кусок",
+      q: `Две независимые равномерные отметки делят ленту длины 1 на три части. Найдите вероятность, что самая длинная часть превышает ${fmt(q)}.`,
+      steps: [
+        `Для левой части обе отметки должны оказаться правее ${fmt(q)}. Вероятность ${fmt(p)}². Для правой части результат тот же.`,
+        `Для середины площадь двух углов с зазором больше ${fmt(q)} также ${fmt(p)}². Поскольку ${fmt(q)}>0,5, события несовместны. Итого 3·${fmt(p)}².`,
+      ],
+      a: 3 * p * p,
+      trap: "При пороге ниже половины простая сумма дала бы пересчёт.",
+    }),
+  ],
+  [
+    2,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.14",
+      t: 2,
+      src: "Адаптация · Гмурман № 33",
+      h: "Полоса между кругом и квадратом",
+      q: `В круг радиуса ${fmt(n)} вписан квадрат. Из точек круга, лежащих вне концентрического диска радиуса ${fmt(n)}/2, выбирают одну равномерно по площади. Каков шанс попасть внутрь квадрата?`,
+      steps: [
+        `Диагональ квадрата равна ${fmt(2 * n)}, площадь ${fmt(2 * n * n)}. Малый диск целиком внутри квадрата, поскольку расстояние до стороны R/√2>R/2.`,
+        `Вычитаем площадь малого диска из обеих площадей. (${fmt(2 * n * n)}−π·${fmt(n * n)}/4)/(3π·${fmt(n * n)}/4).`,
+      ],
+      a: (2 - Math.PI / 4) / ((3 * Math.PI) / 4),
+      trap: "Условие исключает часть квадрата тоже.",
+    }),
+  ],
+  [
+    2,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.15",
+      t: 2,
+      src: "Адаптация · ДАНО № 1",
+      h: "Последние минуты пути",
+      q: `Два независимых ожидания равномерны от 0 до ${fmt(m)} и от 0 до ${fmt(n)} минут. Известно, что сумма превысила ${fmt(m)} минут. Каков шанс, что она превысила ${fmt(m + k)}?`,
+      steps: [
+        `Справа вверху прямоугольника первое событие оставляет треугольник с катетами ${fmt(n)}. Его площадь ${fmt((n * n) / 2)}.`,
+        `У второго катеты равны ${fmt(n)}−${fmt(k)}=${fmt(n - k)}. Делим площадь ${fmt((n - k) ** 2 / 2)} на ${fmt((n * n) / 2)}.`,
+      ],
+      a: ((n - k) / n) ** 2,
+      trap: "Условная вероятность требует отношения двух площадей.",
+    }),
+  ],
+  [
+    3,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.16",
+      t: 3,
+      src: "Адаптация · Шень № 95–98",
+      h: "Единственная ошибка при сбое",
+      q: `Система проверяет ${fmt(n)} независимых записей. Каждая содержит ошибку с вероятностью ${fmt(p)}. Известно, что пакет отклонён из-за хотя бы одной ошибки. Найдите вероятность ровно одной ошибки.`,
+      steps: [
+        `Для одной ошибки выбираем её место. Вес ${fmt(n)}·${fmt(p)}·${fmt(q)}^${fmt(n - 1)}=${fmt(n * p * q ** (n - 1))}.`,
+        `Отклонение имеет вероятность 1−${fmt(q)}^${fmt(n)}=${fmt(1 - q ** n)}. Делим первый вес на второй.`,
+      ],
+      a: (n * p * q ** (n - 1)) / (1 - q ** n),
+      trap: "Факт отклонения уже известен.",
+    }),
+  ],
+  [
+    3,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.17",
+      t: 3,
+      src: "Адаптация · Шень № 97–98",
+      h: "Чётность числа успехов",
+      q: `В ${fmt(n)} независимых запусках событие происходит с вероятностью ${fmt(p)}. Какова вероятность чётного числа срабатываний, включая ноль?`,
+      steps: [
+        `Обозначим массы чётных и нечётных исходов через A и B. По биному Ньютона A−B=(${fmt(q)}−${fmt(p)})^${fmt(n)}.`,
+        `Складываем с равенством A+B=1. Получаем A=(1+${fmt(q - p)}^${fmt(n)})/2.`,
+      ],
+      a: (1 + (q - p) ** n) / 2,
+      trap: "При смещённой монете чётность не обязана быть равновероятной.",
+    }),
+  ],
+  [
+    3,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.18",
+      t: 3,
+      src: "Адаптация · Шень № 110–111",
+      h: "Второй сигнал ровно в срок",
+      q: `В независимых испытаниях вероятность сигнала ${fmt(p)}. Найдите шанс впервые накопить два сигнала именно на шаге ${fmt(n)}.`,
+      steps: [
+        `В первых ${fmt(n - 1)} шагах нужен один сигнал. Вероятность равна ${fmt(n - 1)}·${fmt(p)}·${fmt(q)}^${fmt(n - 2)}.`,
+        `Последний шаг тоже успешен. Домножаем на ${fmt(p)} и получаем ${fmt(n - 1)}·${fmt(p)}²·${fmt(q)}^${fmt(n - 2)}.`,
+      ],
+      a: (n - 1) * p * p * q ** (n - 2),
+      trap: "Ровно два успеха за всю серию не фиксируют последний шаг.",
+    }),
+  ],
+  [
+    3,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.19",
+      t: 3,
+      src: "Адаптация · Гмурман № 105",
+      h: "Неизвестная партия и число успехов",
+      q: `Из двух одинаково вероятных партий с долями годных ${fmt(p)} и 0,8 выбирают одну. Из неё делают ${fmt(n)} извлечений с возвратом. Найдите вероятность ровно ${fmt(k)} годных.`,
+      steps: [
+        `При известной партии действуют биномиальные законы. C(${fmt(n)},${fmt(k)})=${fmt(C(n, k))}. Подстановка даёт ${fmt(bin(n, k, p))} для первой и ${fmt(bin(n, k, 0.8))} для второй.`,
+        `Взвешиваем по вероятностям выбора 0,5·(${fmt(bin(n, k, p))}+${fmt(bin(n, k, 0.8))}).`,
+      ],
+      a: (bin(n, k, p) + bin(n, k, 0.8)) / 2,
+      trap: "Общий скрытый источник создаёт зависимость. Подставлять среднее p в один закон нельзя.",
+    }),
+  ],
+  [
+    3,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.20",
+      t: 3,
+      src: "Адаптация · Гмурман, гл. IV, `1",
+      h: "Непустое окно наблюдения",
+      q: `Число заявок в минуту имеет распределение Пуассона со средним ${fmt(k)}. Система сохраняет только непустые минуты. Какова доля сохранённых минут с двумя заявками?`,
+      steps: [
+        `Вероятность пустого окна exp(−${fmt(k)})=${fmt(Math.exp(-k))}. Две заявки имеют массу exp(−${fmt(k)})·${fmt(k)}²/2.`,
+        `Делим эту массу на 1−exp(−${fmt(k)})=${fmt(1 - Math.exp(-k))}.`,
+      ],
+      a: (Math.exp(-k) * k * k) / 2 / (1 - Math.exp(-k)),
+      trap: "Удаление пустых минут меняет распределение.",
+    }),
+  ],
+  [
+    4,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.21",
+      t: 4,
+      src: "Адаптация · Шень № 84",
+      h: "Соседние смены",
+      q: `Последовательность состоит из ${fmt(m)} независимых нулей и единиц с вероятностью единицы ${fmt(p)}. Сколько в среднем соседних переходов 1→0?`,
+      steps: [
+        `Начать пару можно в ${fmt(m - 1)} местах. Каждая имеет вероятность ${fmt(p)}·${fmt(q)}=${fmt(p * q)}.`,
+        `Суммируем ожидания индикаторов, получаем ${fmt(m - 1)}·${fmt(p * q)}.`,
+      ],
+      a: (m - 1) * p * q,
+      trap: "Соседние пары перекрываются. Для линейности ожидания их независимость не требуется.",
+    }),
+  ],
+  [
+    4,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.22",
+      t: 4,
+      src: "Адаптация · Шень № 124",
+      h: "Циклы перестановки",
+      q: `Равномерно перемешали ${fmt(n)} карточек. Сколько циклов в среднем у перестановки, если неподвижная карточка тоже образует цикл?`,
+      steps: [
+        `Вставим очередной элемент j в цикл после любого из j−1 элементов либо отдельно. Все j способов равновероятны, так как удаление j однозначно восстанавливает предшественника.`,
+        `Новый цикл возникает с вероятностью 1/j. Складываем 1+1/2+…+1/${fmt(n)}.`,
+      ],
+      a: series(n, (j) => 1 / j),
+      trap: "Один цикл может включать много карточек.",
+    }),
+  ],
+  [
+    4,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.23",
+      t: 4,
+      src: "Адаптация · Шень № 125",
+      h: "Кольца из верёвок",
+      q: `У ${fmt(n)} верёвочек случайно соединяют попарно все концы. Каждое полное спаривание равновероятно. Сколько колец получится в среднем?`,
+      steps: [
+        `Пока есть j открытых цепочек, у выбранного конца 2j−1 возможных партнёров. Только один замыкает его цепочку. Любое соединение уменьшает число открытых цепочек на один.`,
+        `Суммируем вероятности замыкания по шагам от j=${fmt(n)} до 1. Получаем 1/${fmt(2 * n - 1)}+…+1/3+1.`,
+      ],
+      a: series(n, (j) => 1 / (2 * j - 1)),
+      trap: "Соединение разных цепочек не создаёт кольца.",
+    }),
+  ],
+  [
+    4,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.24",
+      t: 4,
+      src: "Адаптация · Шень № 112",
+      h: "Ожидание смены символа",
+      q: `Генератор независимо печатает единицу с вероятностью ${fmt(p)} и ноль иначе. Сколько символов в среднем придётся прочитать до первого появления 10 включительно?`,
+      steps: [
+        `До первой единицы в среднем 1/${fmt(p)}=${fmt(1 / p)} шагов. Дальнейшие единицы сохраняют готовность к завершению.`,
+        `До первого нуля после этого нужно в среднем 1/${fmt(q)}=${fmt(1 / q)} шагов. Складываем оба времени.`,
+      ],
+      a: 1 / p + 1 / q,
+      trap: "Соседние двухсимвольные окна нельзя считать независимыми попытками.",
+    }),
+  ],
+  [
+    4,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.25",
+      t: 4,
+      src: "Адаптация · Шень № 122, 108",
+      h: "Разброс совпадений",
+      q: `При случайной перестановке ${fmt(n)} подписанных карточек X считает оставшиеся на своих местах. Найдите дисперсию X.`,
+      steps: [
+        `Для каждого индикатора шанс совпадения 1/${fmt(n)}, поэтому E[X]=1. Для двух разных фиксированных позиций шанс совместного совпадения 1/(${fmt(n)}·${fmt(n - 1)}).`,
+        `В X(X−1) ровно ${fmt(n * (n - 1))} упорядоченных пар. Поэтому E[X(X−1)]=1, E[X²]=1+1=2 и D=2−1².`,
+      ],
+      a: 1,
+      trap: "Индикаторы совпадений зависимы. Биномиальная дисперсия здесь неприменима.",
+    }),
+  ],
+  [
+    5,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.26",
+      t: 5,
+      src: "Адаптация · Гмурман, гл. VI, `6",
+      h: "Остаток ресурса",
+      q: `Время жизни датчика показательно со средним ${fmt(m)} часов. Он уже отработал ${fmt(n)} часов. С какой вероятностью он отработает ещё хотя бы ${fmt(k)} часов?`,
+      steps: [
+        `Выживание до t имеет вероятность exp(−t/${fmt(m)}). Условный шанс равен отношению выживаний до ${fmt(n + k)} и до ${fmt(n)} часов.`,
+        `Показатели вычитаются. Получаем exp(−${fmt(k)}/${fmt(m)}).`,
+      ],
+      a: Math.exp(-k / m),
+      trap: "У показательного закона уже прожитое время сокращается в отношении.",
+    }),
+  ],
+  [
+    5,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.27",
+      t: 5,
+      src: "Адаптация · Гмурман, гл. VI, `7",
+      h: "Первый разрыв связи",
+      q: `Два независимых канала работают до отказа показательное время со средними ${fmt(m)} и ${fmt(n)} часов. Для работы нужны оба канала. Каков средний срок до первого отказа?`,
+      steps: [
+        `Шанс продержаться время t равен exp(−t/${fmt(m)})·exp(−t/${fmt(n)}). Минимум имеет интенсивность 1/${fmt(m)}+1/${fmt(n)}.`,
+        `Берём обратную величину, ${fmt(m)}·${fmt(n)}/(${fmt(m)}+${fmt(n)}).`,
+      ],
+      a: (m * n) / (m + n),
+      trap: "Складываются интенсивности отказов, а не средние времена.",
+    }),
+  ],
+  [
+    5,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.28",
+      t: 5,
+      src: "Адаптация · Гмурман, гл. VI, `5",
+      h: "Отбор выше среднего",
+      q: `Оценки нормальны со средним ${fmt(m * 5)} и стандартным отклонением ${fmt(n)}. На собеседование зовут тех, кто выше среднего. Какая доля приглашённых получила больше ${fmt(m * 5 + (n * k) / 2)} баллов?`,
+      steps: [
+        `Стандартизируем порог, z=(${fmt(m * 5 + (n * k) / 2)}−${fmt(m * 5)})/${fmt(n)}=${fmt(k / 2)}. Верхний хвост равен ${fmt(1 - Phi(k / 2))}.`,
+        `Приглашена половина участников. Делим хвост на 0,5.`,
+      ],
+      a: 2 * (1 - Phi(k / 2)),
+      trap: "Вопрос относится к приглашённым, а не ко всей выборке.",
+    }),
+  ],
+  [
+    5,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.29",
+      t: 5,
+      src: "Адаптация · Гмурман, гл. VII, `2",
+      h: "Последний из группы",
+      q: `Каждый из ${fmt(n)} курьеров независимо приезжает через равномерное время от 0 до ${fmt(m)} минут. Найдите медиану времени прибытия последнего.`,
+      steps: [
+        `К моменту t должны успеть все. При 0≤t≤${fmt(m)} функция распределения максимума равна (t/${fmt(m)})^${fmt(n)}.`,
+        `Приравниваем её к 0,5 и извлекаем корень степени ${fmt(n)}. Время равно ${fmt(m)}·0,5^(1/${fmt(n)}).`,
+      ],
+      a: m * 0.5 ** (1 / n),
+      trap: "Медиана максимума больше медианы одного ожидания.",
+    }),
+  ],
+  [
+    5,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.30",
+      t: 5,
+      src: "Адаптация · Гмурман, гл. VII, `1",
+      h: "Ошибка после возведения в квадрат",
+      q: `Ошибка X равномерна от −${fmt(n)} до ${fmt(m)}. На графике показывают Y=X². Какова вероятность Y≤${fmt((n + 1) ** 2)}?`,
+      steps: [
+        `Нужно −${fmt(n + 1)}≤X≤${fmt(n + 1)}. Левая граница лежит вне исходного отрезка, поэтому начинаем с −${fmt(n)}.`,
+        `Длина пересечения ${fmt(2 * n + 1)}, общая длина ${fmt(n + m)}. Берём отношение ${fmt(2 * n + 1)}/${fmt(n + m)}.`,
+      ],
+      a: (2 * n + 1) / (n + m),
+      trap: "Нельзя удваивать положительную часть без проверки границ.",
+    }),
+  ],
+  [
+    6,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.31",
+      t: 6,
+      src: "Адаптация · ДАНО № 2",
+      h: "Смена знака у разметки",
+      q: `В регрессии рейтинга на качество карт и число достопримечательностей наклоны равны −${fmt(p)} и ${fmt(k)}. Наклон парной регрессии числа достопримечательностей на качество карт равен ${fmt(n / 10)}. Все модели с константой на одних строках. Найдите наклон по качеству в короткой модели.`,
+      steps: [
+        `Вклад пропущенного фактора равен произведению двух наклонов, ${fmt(k)}·${fmt(n / 10)}=${fmt((k * n) / 10)}.`,
+        `По формуле OVB короткий наклон равен −${fmt(p)}+${fmt((k * n) / 10)}.`,
+      ],
+      a: -p + (k * n) / 10,
+      trap: "Положительная парная связь совместима с отрицательной частной.",
+    }),
+  ],
+  [
+    6,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.32",
+      t: 6,
+      src: "Адаптация · ДАНО № 2",
+      h: "Возврат из стандартной шкалы",
+      q: `Для маршрутов Ŷ=${fmt(m)}+${fmt(k)}Z, где Z=(X−${fmt(n)})/${fmt(k + 1)}. Чему равна константа в регрессии на исходный X?`,
+      steps: [
+        `Подставляем Z. Наклон в исходной шкале равен ${fmt(k)}/${fmt(k + 1)}.`,
+        `При X=0 получаем ${fmt(m)}−${fmt(k)}·${fmt(n)}/${fmt(k + 1)}.`,
+      ],
+      a: m - (k * n) / (k + 1),
+      trap: "Константа при стандартизированном признаке соответствует среднему X.",
+    }),
+  ],
+  [
+    6,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.33",
+      t: 6,
+      src: "Адаптация · ДАНО № 5",
+      h: "Наклон объединённой выборки",
+      q: `Две равные по размеру группы имеют средние (X,Y)=(0,${fmt(m)}) и (${fmt(n)},0). В каждой дисперсия X равна 2, ковариация X,Y равна 1. Моменты рассчитаны с делением на размер группы. Найдите общий наклон МНК с константой.`,
+      steps: [
+        `Ковариация средних равна −${fmt(n)}·${fmt(m)}/4. Общая ковариация равна 1−${fmt(n * m)}/4=${fmt(1 - (n * m) / 4)}.`,
+        `Общая дисперсия X равна 2+${fmt(n)}²/4=${fmt(2 + (n * n) / 4)}. Делим ковариацию на дисперсию.`,
+      ],
+      a: (1 - (n * m) / 4) / (2 + (n * n) / 4),
+      trap: "Усреднение двух положительных наклонов потеряет межгрупповую связь.",
+    }),
+  ],
+  [
+    6,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.34",
+      t: 6,
+      src: "Адаптация · ДАНО № 5",
+      h: "Пересечение двух прогнозов",
+      q: `Модель балла имеет вид Ŷ=${fmt(m)}+${fmt(p)}X−${fmt(n)}D+${fmt(k)}DX, где D кодирует вторую группу единицей. При каком X прогнозы групп равны?`,
+      steps: [
+        `При D=0 прогноз ${fmt(m)}+${fmt(p)}X. При D=1 он равен ${fmt(m - n)}+${fmt(p + k)}X.`,
+        `Приравниваем прямые. После сокращения общей части остаётся ${fmt(k)}X=${fmt(n)}.`,
+      ],
+      a: n / k,
+      trap: "Эффект группы меняется с X из-за взаимодействия.",
+    }),
+  ],
+  [
+    6,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.35",
+      t: 6,
+      src: "Адаптация · ДАНО № 2",
+      h: "Скорректированное качество",
+      q: `На ${fmt(m * 10)} маршрутах полная модель с константой и ${fmt(n)} признаками имеет RSS=${fmt(m * 3)} и TSS=${fmt(m * 10)}. Найдите скорректированный R².`,
+      steps: [
+        `Остаточная оценка дисперсии равна ${fmt(m * 3)}/(${fmt(m * 10)}−${fmt(n)}−1). Общая дисперсия равна ${fmt(m * 10)}/${fmt(m * 10 - 1)}.`,
+        `Используем 1−(RSS/df)/(TSS/(N−1))=1−0,3·${fmt(m * 10 - 1)}/${fmt(m * 10 - n - 1)}.`,
+      ],
+      a: 1 - (0.3 * (m * 10 - 1)) / (m * 10 - n - 1),
+      trap: "Обычный R² равен 0,7 и не учитывает плату за параметры.",
+    }),
+  ],
+  [
+    7,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.36",
+      t: 7,
+      src: "Адаптация · ДАНО № 6",
+      h: "Средняя семья после merge",
+      q: `В двух домохозяйствах ${fmt(k)} и ${fmt(n)} человек. Все опрошены. Размер семьи присоединили к каждой анкете по ключу домохозяйства. Какое среднее получит исследователь по строкам анкет?`,
+      steps: [
+        `Малая семья даёт ${fmt(k)} строк по ${fmt(k)}, большая — ${fmt(n)} строк по ${fmt(n)}. Сумма значений ${fmt(k * k + n * n)}.`,
+        `Делим на число анкет ${fmt(k + n)}, получая (${fmt(k)}²+${fmt(n)}²)/${fmt(k + n)}.`,
+      ],
+      a: (k * k + n * n) / (k + n),
+      trap: "У среднего по семьям были бы равные веса.",
+    }),
+  ],
+  [
+    7,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.37",
+      t: 7,
+      src: "Адаптация · Шень № 76, ДАНО № 6",
+      h: "Неравные столбцы",
+      q: `У гистограммы плотности зарплат есть три интервала шириной 1, 2 и ${fmt(k + 1)}. Высоты пропорциональны ${fmt(n)}, 3 и 2. Какова доля наблюдений в последнем интервале?`,
+      steps: [
+        `Ненормированные площади равны ${fmt(n)}·1, 3·2 и 2·${fmt(k + 1)}. Их сумма ${fmt(n + 6 + 2 * (k + 1))}.`,
+        `Делим последнюю площадь ${fmt(2 * (k + 1))} на общую ${fmt(n + 6 + 2 * (k + 1))}.`,
+      ],
+      a: (2 * (k + 1)) / (n + 6 + 2 * (k + 1)),
+      trap: "У гистограммы плотности частота определяется площадью столбца.",
+    }),
+  ],
+  [
+    7,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.38",
+      t: 7,
+      src: "Адаптация · ДАНО № 2 · расширение ML",
+      h: "Порог классификации",
+      q: `Для поиска популярных маршрутов модель нашла ${fmt(m)} верных положительных, сделала ${fmt(n)} ложных срабатываний и пропустила ${fmt(k)} положительных. После снижения порога модель дополнительно отнесла к популярным ${fmt(k)} действительно популярных и ${fmt(n)} непопулярных маршрутов. Найдите новый F1.`,
+      steps: [
+        `Теперь TP=${fmt(m + k)}, FP=${fmt(2 * n)}, FN=0. Полнота равна единице.`,
+        `F1=2TP/(2TP+FP+FN)=${fmt(2 * (m + k))}/${fmt(2 * (m + k + n))}.`,
+      ],
+      a: (m + k) / (m + k + n),
+      trap: "Полная обнаруживаемость не гарантирует идеальную точность.",
+    }),
+  ],
+  [
+    7,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.39",
+      t: 7,
+      src: "Адаптация · ДАНО № 2 · расширение ML",
+      h: "Ничьи в ROC-AUC",
+      q: `Среди удачных маршрутов ${fmt(n)} имеют скор 0,9 и ${fmt(k)} скор 0,5. Среди неудачных ${fmt(m)} имеют скор 0,5 и один скор 0,1. Найдите ROC-AUC с половиной балла за равенство.`,
+      steps: [
+        `Всего (${fmt(n)}+${fmt(k)})·${fmt(m + 1)} пар. Высокий скор выигрывает ${fmt(n * (m + 1))} раз, средний — ещё ${fmt(k)} раз.`,
+        `Ничьих ${fmt(k * m)}. Делим ${fmt(n * (m + 1))}+${fmt(k)}+${fmt(k * m)}/2 на ${fmt((n + k) * (m + 1))}.`,
+      ],
+      a: (n * (m + 1) + k + (k * m) / 2) / ((n + k) * (m + 1)),
+      trap: "Пары равных оценок дают половину балла.",
+    }),
+  ],
+  [
+    7,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.40",
+      t: 7,
+      src: "Адаптация · ДАНО № 2 · расширение ML",
+      h: "Лучший постоянный прогноз",
+      q: `Для ${fmt(n)} маршрутов рейтинг равен 1, для ${fmt(k)} других он равен 5. Модель выдаёт одну константу, минимизируя средний квадрат ошибки. Найдите MAE этой модели.`,
+      steps: [
+        `Квадратичная потеря минимальна на среднем c=(${fmt(n)}+5·${fmt(k)})/${fmt(n + k)}=${fmt((n + 5 * k) / (n + k))}.`,
+        `Абсолютные отклонения дают [${fmt(n)}(c−1)+${fmt(k)}(5−c)]/${fmt(n + k)}. После упрощения 8·${fmt(n)}·${fmt(k)}/${fmt(n + k)}².`,
+      ],
+      a: (8 * n * k) / (n + k) ** 2,
+      trap: "Медиана минимизировала бы MAE, но обучение шло по MSE.",
+    }),
+  ],
+  [
+    8,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.41",
+      t: 8,
+      src: "Адаптация · ДАНО № 2",
+      h: "Хотя бы одна находка",
+      q: `К модели добавили ${fmt(m)} шумовых признаков. Все нулевые гипотезы верны, p-значения независимы и равномерны на [0,1]. Каков шанс хотя бы одного p<0,05?`,
+      steps: [
+        `Вероятность не получить находку для одного признака равна 0,95. Для всех вместе получаем 0,95^${fmt(m)}=${fmt(0.95 ** m)}.`,
+        `Берём дополнение, 1−0,95^${fmt(m)}.`,
+      ],
+      a: 1 - 0.95 ** m,
+      trap: "Ожидаемое число ошибок 0,05·{m} отличается от вероятности ошибки.",
+    }),
+  ],
+  [
+    8,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.42",
+      t: 8,
+      src: "Адаптация · ДАНО № 6",
+      h: "Корреляция в подгруппе",
+      q: `В подгруппе из ${fmt(m + 2)} независимых наблюдений корреляция Пирсона между размером семьи и доходом равна −${fmt(p)}. При двумерной нормальности найдите модуль t-статистики для проверки нулевой корреляции.`,
+      steps: [
+        `Число степеней свободы равно ${fmt(m + 2)}−2=${fmt(m)}. Остаточная доля 1−r²=${fmt(1 - p * p)}.`,
+        `Берём модуль r√((N−2)/(1−r²))=${fmt(p)}√(${fmt(m)}/${fmt(1 - p * p)}).`,
+      ],
+      a: p * Math.sqrt(m / (1 - p * p)),
+      trap: "Если несколько строк принадлежат одной семье, независимость требует проверки.",
+    }),
+  ],
+  [
+    8,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.43",
+      t: 8,
+      src: "Адаптация · Шень № 86",
+      h: "Ограничение на верхний хвост",
+      q: `Доходы неотрицательны, среднее равно ${fmt(m)} единиц. Какую максимальную долю могут составлять люди с доходом не меньше ${fmt(k * m)} единиц, если разрешены любые распределения?`,
+      steps: [
+        `Если их доля a, вклад в среднее не меньше ${fmt(k * m)}a. Значит ${fmt(k * m)}a≤${fmt(m)}.`,
+        `Получаем a≤${fmt(m)}/${fmt(k * m)}. Граница достижима, если все остальные получают ноль, а выбранная группа ровно ${fmt(k * m)}.`,
+      ],
+      a: 1 / k,
+      trap: "Это острая верхняя граница, фактическую долю по среднему не узнать.",
+    }),
+  ],
+  [
+    8,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.44",
+      t: 8,
+      src: "Адаптация · Гмурман, гл. V, `1",
+      h: "Гарантия без нормальности",
+      q: `Независимые одинаково распределённые величины имеют стандартное отклонение ${fmt(n)}. Сколько наблюдений как минимум требует оценка Чебышёва, чтобы вероятность отклонения среднего от ожидания на ${fmt(k)} или больше была не выше 0,05?`,
+      steps: [
+        `Для N наблюдений дисперсия среднего равна ${fmt(n * n)}/N. По Чебышёву вероятность не больше ${fmt(n * n)}/(N·${fmt(k * k)}).`,
+        `Решаем ${fmt(n * n)}/(N·${fmt(k * k)})≤0,05, округляя 20·${fmt(n * n)}/${fmt(k * k)} вверх.`,
+      ],
+      a: Math.ceil((20 * n * n) / (k * k)),
+      trap: "Это минимум для выбранной оценки. Реальному закону может хватить меньшей выборки.",
+    }),
+  ],
+  [
+    8,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.45",
+      t: 8,
+      src: "Адаптация · Шень № 66, ДАНО № 6",
+      h: "Сдвиг состава выборки",
+      q: `В первой волне ${fmt(n * 10)} человек со средним доходом ${fmt(m)} и ${fmt(k * 10)} человек со средним доходом ${fmt(m + 10)}. Во второй волне численности поменялись местами, а средние обеих групп снизились на 1. Найдите изменение общего среднего, второе минус первое.`,
+      steps: [
+        `Первое среднее равно ${fmt(m)}+10·${fmt(k)}/${fmt(n + k)}=${fmt(m + (10 * k) / (n + k))}. Веса пропорциональны численностям.`,
+        `Второе равно ${fmt(m - 1)}+10·${fmt(n)}/${fmt(n + k)}=${fmt(m - 1 + (10 * n) / (n + k))}. Вычитаем первое.`,
+      ],
+      a: (10 * (n - k)) / (n + k) - 1,
+      trap: "Изменение общей средней включает изменение состава.",
+    }),
+  ],
+  [
+    9,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.46",
+      t: 9,
+      src: "Адаптация · ДАНО № 3",
+      h: "Цена дополнительного фонтана",
+      q: `У ${fmt(m * 10)} жителей расстояние до ближайшего фонтана сократится с ${fmt(n)} до ${fmt(k)}. Остальные не заметят разницы. Каждый платит 20/(2+d). Какова максимальная стоимость второго фонтана, при которой прибыль не уменьшится?`,
+      steps: [
+        `Прирост с человека 20/${fmt(k + 2)}−20/${fmt(n + 2)}=${fmt(20 / (k + 2) - 20 / (n + 2))}.`,
+        `Предельная стоимость равна общей прибавке выручки ${fmt(m * 10)}·(20/${fmt(k + 2)}−20/${fmt(n + 2)}).`,
+      ],
+      a: m * 10 * (20 / (k + 2) - 20 / (n + 2)),
+      trap: "Расход на первый фонтан одинаков в обеих схемах.",
+    }),
+  ],
+  [
+    9,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.47",
+      t: 9,
+      src: "Адаптация · ДАНО № 3",
+      h: "Порог для Нагорья",
+      q: `Две схемы стоят одинаково. Для ${fmt(n * 10)} жителей равнины с параметром 20 расстояние меняется с 1 до 3. Для ${fmt(k * 10)} жителей Нагорья с параметром A расстояние уменьшается с 4 до 1. При каком A суммарные платежи Aᵢ/(2+dᵢ) совпадут?`,
+      steps: [
+        `Равнина теряет ${fmt(n * 10)}·20·(1/3−1/5)=${fmt(n * 10 * 20 * (1 / 3 - 1 / 5))}. Нагорье добавляет ${fmt(k * 10)}·A·(1/3−1/6).`,
+        `Приравниваем изменения и делим потерю на ${fmt(k * 10)}/6. Получаем 16·${fmt(n)}/${fmt(k)}.`,
+      ],
+      a: (16 * n) / k,
+      trap: "Для строгой победы новой схемы нужно значение выше порога.",
+    }),
+  ],
+  [
+    9,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.48",
+      t: 9,
+      src: "Адаптация · ДАНО № 3",
+      h: "Один фонтан на прямой",
+      q: `По ${fmt(m)} жителей живут в точках 0 и ${fmt(n)}. Единственный фонтан разрешён в любой точке между ними. Найдите максимальную среднюю полезность, если U=10/(2+d).`,
+      steps: [
+        `В точке x средняя полезность равна 5/(2+x)+5/(2+${fmt(n)}−x). Оба слагаемых имеют положительную вторую производную, сумма выпукла.`,
+        `Максимум выпуклой функции на отрезке достигается на конце. Оба конца равнозначны. Подставляем x=0, получаем 5/2+5/${fmt(n + 2)}.`,
+      ],
+      a: 2.5 + 5 / (n + 2),
+      trap: "Симметричная середина здесь минимизирует среднюю полезность.",
+    }),
+  ],
+  [
+    9,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.49",
+      t: 9,
+      src: "Адаптация · ДАНО № 3",
+      h: "Голосование при равенстве",
+      q: `Сравнивают план с одним фонтаном и план с двумя. Для ${fmt(m)} жителей расстояние до ближайшего меняется с 2 до 1, для ${fmt(n)} с 1 до 2, для ${fmt(k)} остаётся 3. При равной полезности выбирают меньше фонтанов. Какая доля за первый план, если U=10/(2+d)?`,
+      steps: [
+        `Полезность убывает с расстоянием. Первая группа выбирает второй план, вторая выбирает первый, поскольку 10/3>10/4.`,
+        `Третья тоже за первый по правилу ничьей. Итого (${fmt(n)}+${fmt(k)})/(${fmt(m)}+${fmt(n)}+${fmt(k)}).`,
+      ],
+      a: (n + k) / (m + n + k),
+      trap: "Суммарная полезность не определяет число голосов.",
+    }),
+  ],
+  [
+    9,
+    ({ n, k, m, p, q }) => ({
+      id: "Н.50",
+      t: 9,
+      src: "Адаптация · ДАНО № 3",
+      h: "Платёж за ближайшую точку",
+      q: `В городе два фонтана с координатами (0,0) и (${fmt(2 * n)},0). В доме (${fmt(2 * n - 3)},4) живут ${fmt(m)} человек с параметром 20, в доме (0,${fmt(k)}) ещё ${fmt(n)} с параметром 14. Каждый платит A/(2+d) за ближайший фонтан. Найдите общую выручку.`,
+      steps: [
+        `Первому дому ближе второй фонтан, расстояние √(3²+4²)=5. Для второго дома ближайший первый, расстояние ${fmt(k)}.`,
+        `Суммируем платежи домов, ${fmt(m)}·20/7+${fmt(n)}·14/${fmt(2 + k)}.`,
+      ],
+      a: (m * 20) / 7 + (n * 14) / (2 + k),
+      trap: "Сначала берут минимум расстояний для каждого жителя. Суммировать платежи за оба объекта нельзя.",
+    }),
+  ],
+];
+const floor = Math.floor,
+  fac = (n) => (n < 2 ? 1 : n * fac(n - 1)),
+  series = (n, f) => sum(Array.from({ length: n }, (_, i) => f(i + 1))),
+  der = (n) => Math.round(fac(n) * (1 + series(n, (j) => (-1) ** j / fac(j))));
+const topics = [
+  "Классика и комбинаторика",
+  "Условная вероятность и Байес",
+  "Геометрическая вероятность",
+  "Бернулли и Пуассон",
+  "Случайные величины и функции",
+  "Непрерывные распределения",
+  "Регрессия, OVB и Симпсон",
+  "Метрики ML и графики",
+  "Статистика и гипотезы",
+  "Экономика и оптимизация",
+];
+const options =
+  '<option value="-1">Все темы</option>' +
+  topics.map((x, i) => `<option value="${i}">${x}</option>`).join("");
+const pool = models.slice();
+const meta = [
+  [
+    1,
+    "Вердикт оракула",
+    "Составьте две ветви. Верный сигнал идёт от виновного, ложный от невиновного.",
+    "Делите на суммарный шанс сигнала.",
+  ],
+  [
+    3,
+    "Нижний порог",
+    "Считаем вероятность недобора по формуле Бернулли и вычитаем её из единицы.",
+    "Нижняя граница включена.",
+  ],
+  [
+    2,
+    "Ожидания",
+    "Пусть g(u)=max(u,0)²/2. От треугольника вычитаем выходы за границы. A=g(s)−g(s−N)−g(s−M)+g(s−N−M).",
+    "При больших порогах область уже не треугольник.",
+  ],
+  [
+    0,
+    "Сумма граней",
+    "Для каждой грани i первой кости считаем допустимые вторые от max(1,s−i) до n. Пустая строка даёт ноль.",
+    "Разные суммы не равновероятны.",
+  ],
+  [
+    4,
+    "Хвостовые вероятности",
+    "Представьте целое X как сумму индикаторов превышения каждого порога.",
+    "Единица для первого порога обязательна.",
+  ],
+  [
+    3,
+    "Успех в срок",
+    "Для независимых попыток вероятность всех неудач равна произведению их вероятностей. Вычитаем из единицы.",
+    "Последняя попытка включена.",
+  ],
+  [
+    5,
+    "Нормальный интервал",
+    "Из обеих границ вычитаем среднее и делим на стандартное отклонение.",
+    "Второй параметр нормального закона — дисперсия.",
+  ],
+  [
+    6,
+    "Прогноз по моментам",
+    "Наклон равен Cov(X,Y)/Var(X), прямая проходит через точку средних.",
+    "Нужна константа.",
+  ],
+  [
+    6,
+    "Доля объяснённого разброса",
+    "В парной модели с константой R² равен квадрату корреляции.",
+    "Ковариацию сначала нормируем.",
+  ],
+  [
+    9,
+    "Оптимальная цена",
+    "Прибыль (P−c)(a−bP) — вогнутая парабола. Её производная a+bc−2bP обращается в ноль в вершине.",
+    "Введите прибыль, а не цену.",
+  ],
+  [
+    9,
+    "Сравнение схем",
+    "Умножаем платёж каждого жителя на численность города. Вычитаем затраты для каждой схемы.",
+    "У второй схемы двойные издержки.",
+  ],
+  [
+    8,
+    "Граница интервала",
+    "Стандартная ошибка равна s/√n. Умножаем её на заданный критический уровень.",
+    "Для верхней границы погрешность прибавляют.",
+  ],
+  [
+    8,
+    "Два хвоста",
+    "Вычисляем стандартную ошибку σ/√n и стандартизуем отклонение от нулевой гипотезы.",
+    "Двусторонний тест учитывает оба хвоста.",
+  ],
+  [
+    7,
+    "Качество классификации",
+    "Для точности делим TP на число предсказанных положительных. Для полноты — на число истинных положительных.",
+    "F1 не зависит от TN.",
+  ],
+  [
+    4,
+    "Разброс разности",
+    "Раскрываем дисперсию aX−bY как a²D(X)+b²D(Y)−2abCov(X,Y).",
+    "Знак ковариации важен.",
+  ],
+];
+legacy.forEach(([, fn], i) => {
+  let [t, h, b, trap] = meta[i];
+  pool.push([
+    t,
+    () => {
+      let { q, a, s } = fn();
+      return {
+        t,
+        h,
+        q: q.replaceAll("&lt;", "<"),
+        a,
+        steps: [b, s.replaceAll("&lt;", "<")],
+        trap,
+        src: "Исходный тренажёр",
+      };
+    },
+  ]);
+});
+function make([, fn], r = Math.random) {
+  let p = (2 + floor(3 * r())) / 10;
+  return fn({ n: 5 + floor(5 * r()), m: 10 + floor(7 * r()), k: 2 + floor(3 * r()), p, q: 1 - p });
+}
+let seed = rg(2405);
+models.forEach((x) => bank.push(make(x, seed)));
+bank.sort((a, b) => a.t - b.t);
+let solved = new Set(read("done", [])),
+  pageNo = 0;
+$("topic").innerHTML = options;
+const normalize = (x) => String(x).toLowerCase().replaceAll("ё", "е");
+function lookup(el) {
+  el.parentElement
+    .querySelectorAll("details")
+    .forEach((x) => (x.hidden = !normalize(x.textContent).includes(normalize(el.value.trim()))));
+}
+function solution(o, open = false) {
+  return `<details ${open ? "open" : ""}><summary>Показать решение</summary><ol>${o.steps.map((x) => "<li>" + esc(x) + "</li>").join("")}</ol><div class="result"><b>Ответ</b>　${esc(typeof o.a === "number" ? fmt(o.a) : o.a)}</div><div class="trap"><b>В чём подвох</b><br>${esc(o.trap)}</div></details>`;
+}
+function tags(o) {
+  return `<div class="flex">${o.id ? '<span class="id">№ ' + o.id + "</span>" : ""}<span class="tag">${topics[o.t]}</span></div>`;
+}
+function reviewTopic(t) {
+  $("topic").value = t;
+  $("search").value = "";
+  $("status").selectedIndex = 0;
+  render();
+  location.hash = "bank";
+}
+function mark(o) {
+  return `<button class="${solved.has(o.id) ? "ok" : ""}" onclick="toggleTask(this,'${o.id}')">${solved.has(o.id) ? "✓ Решено" : "Отметить решённой"}</button>`;
+}
+function counter() {
+  let n = solved.size,
+    N = bank.length;
+  $("score").textContent = `Решено ${n} из ${N}`;
+  $("progress").max = N;
+  $("progress").value = n;
+  $("meter").innerHTML =
+    `<div class="row"><small>Прогресс</small><b>${Math.round((n * 100) / N)}%</b></div><progress value="${n}" max="${N}"></progress><small>${n} из ${N} задач</small>`;
+}
+function toggleTask(b, id) {
+  if (solved.has(id)) solved.delete(id);
+  else solved.add(id);
+  save("done", [...solved]);
+  counter();
+  if ([1, 2].includes($("status").selectedIndex)) render(pageNo);
+  else b.outerHTML = mark({ id });
+}
+function render(p = 0) {
+  let t = v("topic"),
+    st = $("status").selectedIndex,
+    q = normalize($("search").value.trim()),
+    a = bank.filter(
+      (o) =>
+        (t < 0 || o.t === t) &&
+        [true, !solved.has(o.id), solved.has(o.id), o.id.startsWith("Н.")][st] &&
+        normalize([o.id, o.h, o.q, ...o.steps, o.a, o.trap, o.src, topics[o.t]].join(" ")).includes(q),
+    );
+  let pages = Math.ceil(a.length / 8);
+  pageNo = Math.max(0, Math.min(p, pages - 1));
+  $("amount").textContent = "Найдено " + a.length;
+  $("list").innerHTML =
+    a
+      .slice(pageNo * 8, pageNo * 8 + 8)
+      .map(
+        (o) =>
+          `<article><div class="row">${tags(o)}${mark(o)}</div><h3>${esc(o.h)}</h3><small>${esc(o.src)}</small><p>${esc(o.q)}</p>${solution(o)}</article>`,
+      )
+      .join("") || "<p>Совпадений нет. Измените запрос или сбросьте фильтры.</p>";
+  $("pages").innerHTML =
+    Array.from({ length: pages }, (_, i) =>
+      i === 0 || i === pages - 1 || Math.abs(i - pageNo) < 2
+        ? `<button class="${i === pageNo ? "on" : ""}" onclick="render(${i});scrollTo(0,0)">${i + 1}</button>`
+        : Math.abs(i - pageNo) === 2
+          ? "…"
+          : "",
+    ).join("") +
+    `<button onclick="$('search').value='';$('topic').selectedIndex=$('status').selectedIndex=0;render();scrollTo(0,0)">Сбросить фильтры</button>`;
+}
+["topic", "status", "search"].forEach((x) => ($(x).oninput = () => render()));
+counter();
+render();
+all("pre").forEach((pre) => {
+  let b = document.createElement("button");
+  b.textContent = "Скопировать код";
+  pre.before(b);
+  b.onclick = async () => {
+    let s = pre.textContent,
+      ok = false;
+    try {
+      await navigator.clipboard.writeText(s);
+      ok = true;
+    } catch {
+      let a = document.createElement("textarea");
+      a.value = s;
+      pre.before(a);
+      a.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {}
+      a.remove();
+    }
+    if (!ok) {
+      let r = document.createRange();
+      r.selectNodeContents(pre);
+      getSelection().removeAllRanges();
+      getSelection().addRange(r);
+    }
+    b.textContent = ok ? "✓ Скопировано" : "Код выделен · скопируйте вручную";
+    setTimeout(() => (b.textContent = "Скопировать код"), 2500);
+  };
+});
+c3();
+c4();
+</script>
+
+<section id="train" hidden><div class="flex"><select id="trainTopic" aria-label="Тема тренировки"></select><button class="primary" onclick="generate()">Новая задача ↻</button></div><article id="exercise"></article></section>
+<section id="exam" hidden><div class="row"><b id="timer"></b><span id="filled"></span></div><div id="testArea"></div></section>
+<section id="mc" hidden><div class="card"><div class="fields"><label>Событие<br><select id="preset"><option>Встреча за час</option><option>Сумма на 7 × 3</option><option>Треугольник из палки</option><option>Произведение</option><option>Действительные корни</option><option>Своё неравенство</option></select></label><label>Испытаний <b id="Nlabel"></b><input type="range" min="100" max="100000" step="100" value="10000" id="N"></label></div>
+<label id="param"><span id="pl"></span><input type="range" min="0" max="1" step=".001" value=".333" id="u"></label>
+<div id="custom" hidden><label>Условие на [0,1]²<input id="expr" maxlength="240" value="x + y &lt; 1.2 &amp;&amp; x * y &gt; 0.2"></label><p class="mut">Синтаксис JS для числовых неравенств. Доступны x, y, числа, скобки, + − * / % **, &lt; &lt;= &gt; &gt;= == !=, &amp;&amp; || !, Math.abs, Math.sqrt, Math.sin, Math.cos, Math.exp, Math.log, Math.min, Math.max и Math.PI. Используйте точку для дробей.</p><label>Точная вероятность, если известна<input id="known" placeholder="Необязательно"></label></div>
+<button class="primary" onclick="runMC()">Запустить заново</button><div class="result" id="estimate"></div></div><div class="card graphs" id="charts"><div><h3>Область события</h3><canvas width="380" height="380" id="cloud"></canvas><small>Синие точки удовлетворяют условию. Ось x направлена вправо, y вверх.</small></div><div><h3>Сходимость</h3><canvas id="converge" width="600" height="350"></canvas><small>Синяя линия — накопленная доля. Оранжевый пунктир — ориентир.</small></div></div></section>
+<section id="info" hidden><article><h3>Состав банка</h3><p>101 задача из глав 2–8, восемь разборов раздела 4 и восемь дополнительных задач по геометрии. Встреча, ожидания Васи и пересечение двух ограничений объединены с повторяющимися разборами.</p><p>Карточки Н.01–Н.50 — учебные адаптации по задачам и темам источников. Условия для анализа данных используют учебные числа. Это самостоятельные упражнения, а не официальные результаты расчётов по отсутствующим таблицам.</p><ul><li>ДАНО · шпаргалка задачного тура.html</li><li>Задачный_Задания.pdf · задачи 1–6</li><li>gmurman.pdf · В. Е. Гмурман, «Руководство к решению задач по теории вероятностей и математической статистике»</li><li>shen-probability.pdf · А. Шень, «Вероятность: примеры и задачи»</li></ul></article><article><h3>Как работать</h3><p>Банк хранит отметки вручную. В тренировке и на пробном туре проверяются числа. Решения из банка удобно искать по номеру, названию или формуле. В учебной модели тура по одной задаче на каждую из десяти тем.</p><p>Открывайте файл в браузере с JavaScript. Прогресс, тема и текущий тур сохраняются локально в этом браузере, если он разрешает localStorage. При переносе файла или очистке данных отметки могут исчезнуть.</p><p>Калькуляторы используют приближённую нормальную функцию распределения и арифметику с плавающей точкой. Очень малые хвосты могут округлиться до нуля. Сочетания и размещения вычисляются целочисленно. Код Python можно копировать для запуска в отдельной среде.</p></article></section>
+</main></div>
+<script>
+const hint =
+  "Введите число или дробь вида 2/7. Абсолютная погрешность до 0,0005. Вероятности указывайте от 0 до 1.";
+function parseAnswer(s) {
+  if (!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?(?:\/[+-]?\d+(?:[.,]\d+)?)?$/i.test(s.trim()))
+    return NaN;
+  let [a, b = 1] = s.trim().replaceAll(",", ".").split("/");
+  return +a / b;
+}
+const correct = (o, s) => Math.abs(parseAnswer(s) - o.a) <= 0.000500000001;
+let now;
+$("trainTopic").innerHTML = options;
+$("trainTopic").onchange = generate;
+function generate() {
+  let i = v("trainTopic"),
+    arr = pool.filter((x) => i < 0 || i === x[0]),
+    o;
+  do {
+    o = make(pk(arr));
+  } while (now && now.q === o.q);
+  now = o;
+  $("exercise").innerHTML =
+    `${tags(o)}<h3>${esc(o.h)}</h3><small>${o.src}</small><p>${esc(o.q)}</p><p class="mut">${hint}</p><form class="flex" onsubmit="event.preventDefault();grade()"><input class="grow" autocomplete="off" placeholder="Ваш ответ" id="ans" oninput="$('feedback').textContent=''"><button>Проверить</button></form><p id="feedback" aria-live="polite"></p>${solution(o)}`;
+}
+function grade() {
+  let s = $("ans").value;
+  $("feedback").textContent = !Number.isFinite(parseAnswer(s))
+    ? "Введите конечное число."
+    : correct(now, s)
+      ? "✓ Верно!"
+      : "Ответ отличается. Проверьте вычисления или откройте решение.";
+}
+generate();
+let examState = read("exam", null);
+function startExam() {
+  let a = topics.map((_, t) => make(pk(pool.filter((x) => x[0] === t))));
+  for (let i = 9; i > 0; i--) {
+    let j = ri(0, i);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  examState = { a, end: Date.now() + 7200000, i: 0, s: Array(10).fill(""), done: false };
+  persist();
+  showExam();
+}
+function persist() {
+  save("exam", examState);
+}
+function finish(auto = false) {
+  if (!auto && !confirm("Завершить тур и открыть разбор? Изменить ответы после этого нельзя.")) return;
+  examState.done = true;
+  persist();
+  showExam();
+  if (!$("exam").hidden) scrollTo(0, 0);
+}
+function clock() {
+  let e = examState;
+  if (!e || e.done) return;
+  let r = Math.ceil((e.end - Date.now()) / 1000);
+  if (r <= 0) {
+    finish(true);
+    return;
+  }
+  $("timer").textContent = [floor(r / 3600), floor(r / 60) % 60, r % 60]
+    .map((x) => String(x).padStart(2, "0"))
+    .join(":");
+  $("filled").textContent = "Ответов " + e.s.filter((x) => Number.isFinite(parseAnswer(x))).length + " / 10";
+}
+function jump(i) {
+  examState.i = i;
+  persist();
+  showExam();
+}
+function record(s) {
+  let e = examState;
+  if (e.done || Date.now() >= e.end) {
+    clock();
+    return;
+  }
+  e.s[e.i] = s;
+  persist();
+  clock();
+  $("invalid").textContent =
+    s.trim() && !Number.isFinite(parseAnswer(s)) ? "Формат ответа не распознан." : "";
+  all("#exnav button")[e.i].textContent = e.i + 1 + (Number.isFinite(parseAnswer(s)) ? " ✓" : "");
+}
+function showExam() {
+  let el = $("testArea"),
+    e = examState;
+  $("timer").textContent = $("filled").textContent = "";
+  if (!e) {
+    el.innerHTML = `<article><h2>10 задач · 120 минут</h2><p>За каждую задачу даётся один балл. Можно менять ответы и возвращаться к пропущенным заданиям. Отсчёт продолжается при закрытой вкладке. После завершения откроются решения и разбор ошибок.</p><p>${hint}</p><button class="primary" onclick="startExam()">Начать тур</button></article>`;
+    return;
+  }
+  if (e.done) {
+    let n = e.a.filter((o, i) => correct(o, e.s[i])).length;
+    el.innerHTML =
+      `<div class="row"><h2>Результат　${n} / 10</h2><button onclick="startExam()">Новый тур</button></div>` +
+      e.a
+        .map(
+          (o, i) =>
+            `<article>${tags(o)}<h3>${i + 1}. ${o.h}</h3><p>${esc(o.q)}</p><div class="${correct(o, e.s[i]) ? "result" : "trap"}">${correct(o, e.s[i]) ? "✓ Верно" : e.s[i].trim() ? "Ошибка" : "Пропуск"} · Ваш ответ　${esc(e.s[i] || "—")} · Верный　${fmt(o.a)}</div>${solution(o, !correct(o, e.s[i]))}${correct(o, e.s[i]) ? "" : '<p><button onclick="reviewTopic(' + o.t + ')">Повторить тему в банке →</button></p>'}</article>`,
+        )
+        .join("");
+    return;
+  }
+  let i = e.i,
+    o = e.a[i];
+  el.innerHTML = `<div class="flex" id="exnav">${e.s.map((s, j) => `<button onclick="jump(${j})" class="${i === j ? "on" : ""}">${j + 1}${Number.isFinite(parseAnswer(s)) ? " ✓" : ""}</button>`).join("")}</div><article>${tags(o)}<h3>${i + 1}. ${o.h}</h3><p>${esc(o.q)}</p><p class="mut">${hint}</p><input placeholder="Ваш ответ" value="${esc(e.s[i])}" oninput="record(this.value)" id="examAnswer"><p id="invalid"></p><div class="row"><button onclick="jump(${Math.max(0, i - 1)})" ${i ? "" : "disabled"}>Назад</button>${i < 9 ? `<button class="primary" onclick="jump(${i + 1})">Дальше →</button>` : ""}</div></article><button onclick="finish()">Завершить тур</button>`;
+  clock();
+}
+showExam();
+setInterval(clock, 500);
+document.addEventListener("visibilitychange", clock);
+
+function expression(s) {
+  const tokens =
+    s.match(
+      /(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|(?:Math\.)?[a-zA-Z]+|===|!==|==|!=|<=|>=|&&|\|\||\*\*|[^\s]/g,
+    ) || [];
+  check(tokens.length < 150, "Слишком длинное выражение.");
+  let i = 0,
+    peek = () => tokens[i],
+    take = () => tokens[i++],
+    expect = (x) => check(take() === x, "Ожидается «" + x + "».");
+  const op = {
+    "||": [1, (a, b) => a || b],
+    "&&": [2, (a, b) => a && b],
+    "==": [3, (a, b) => a == b],
+    "===": [3, (a, b) => a === b],
+    "!=": [3, (a, b) => a != b],
+    "!==": [3, (a, b) => a !== b],
+    "<": [4, (a, b) => a < b],
+    ">": [4, (a, b) => a > b],
+    "<=": [4, (a, b) => a <= b],
+    ">=": [4, (a, b) => a >= b],
+    "+": [5, (a, b) => a + b],
+    "-": [5, (a, b) => a - b],
+    "*": [6, (a, b) => a * b],
+    "/": [6, (a, b) => a / b],
+    "%": [6, (a, b) => a % b],
+    "**": [8, (a, b) => a ** b],
+  };
+  function parse(min = 1) {
+    let u = take(),
+      f;
+    if (u === "x") f = (x) => x;
+    else if (u === "y") f = (x, y) => y;
+    else if (u === "Math.PI") f = () => Math.PI;
+    else if (Number.isFinite(+u)) f = () => +u;
+    else if (u === "(") {
+      f = parse();
+      expect(")");
+    } else if (["!", "-", "+"].includes(u)) {
+      let a = parse(7);
+      f = (x, y) => (u === "!" ? !a(x, y) : u === "-" ? -a(x, y) : +a(x, y));
+    } else if (/^Math\.(sqrt|abs|sin|cos|log|exp|min|max)$/.test(u)) {
+      let fn = Math[u.slice(5)];
+      expect("(");
+      let a = parse();
+      if (fn === Math.min || fn === Math.max) {
+        expect(",");
+        let b = parse();
+        f = (x, y) => fn(a(x, y), b(x, y));
+      } else f = (x, y) => fn(a(x, y));
+      expect(")");
+    } else throw Error("Проверьте выражение около «" + (u ?? "конец строки") + "».");
+    while (Object.prototype.hasOwnProperty.call(op, peek()) && op[peek()][0] >= min) {
+      let k = take(),
+        [p, fn] = op[k],
+        a = f,
+        b = parse(p + (k === "**" ? 0 : 1));
+      f = (x, y) => fn(a(x, y), b(x, y));
+    }
+    return f;
+  }
+  let fn = parse();
+  check(i === tokens.length, "Лишний символ «" + peek() + "».");
+  check(typeof fn(0.41, 0.72) === "boolean", "Запишите условие со знаком сравнения.");
+  return fn;
+}
+function runMC() {
+  let n = v("N"),
+    j = $("preset").selectedIndex,
+    u = v("u"),
+    out = $("estimate"),
+    custom = j === 5;
+  $("Nlabel").textContent = n.toLocaleString("ru");
+  $("custom").hidden = !custom;
+  $("param").hidden = ![0, 1, 3].includes(j);
+  $("pl").textContent =
+    ["Ожидание w = " + fmt(60 * u) + " мин", "Порог s = " + fmt(10 * u), "", "Порог c = " + fmt(u)][j] || "";
+  try {
+    let test = [
+      (x, y) => Math.abs(x - y) <= u,
+      (x, y) => 7 * x + 3 * y < 10 * u,
+      (x, y) => Math.max(Math.min(x, y), Math.abs(x - y), 1 - Math.max(x, y)) < 0.5,
+      (x, y) => x * y < u,
+      (x, y) => x * x >= y,
+    ][j];
+    let exact = [1 - (1 - u) ** 2, area(7, 3, 10 * u) / 21, 0.25, prod(1, 1, u), 1 / 3][j],
+      title = "Теория";
+    if (custom) {
+      test = expression($("expr").value);
+      if ($("known").value.trim()) {
+        exact = num($("known").value);
+        prob(exact);
+        title = "Ваш ориентир";
+      } else {
+        let c = 0;
+        for (let x = 0; x < 300; x++)
+          for (let y = 0; y < 300; y++) c += +test((x + 0.5) / 300, (y + 0.5) / 300);
+        exact = c / 90000;
+        title = "Оценка на сетке 300×300, не точное значение";
+      }
+    }
+    let g = $("cloud").getContext("2d"),
+      h = $("converge").getContext("2d"),
+      hits = 0,
+      pts = [];
+    g.clearRect(0, 0, 380, 380);
+    h.clearRect(0, 0, 600, 350);
+    let step = Math.ceil(n / 240);
+    for (let i = 1; i <= n; i++) {
+      let x = Math.random(),
+        y = Math.random(),
+        ok = test(x, y);
+      hits += +ok;
+      if (i <= 8000) {
+        g.fillStyle = ok ? "#4167ea" : "#a2aec077";
+        g.fillRect(x * 378, (1 - y) * 378, 2.4, 2.4);
+      }
+      if (i % step === 0 || i === n) pts.push([i, hits / i]);
+    }
+    let r = hits / n,
+      ys = pts.map((a) => a[1]),
+      lo = Math.max(0, Math.min(exact, ...ys) - 0.015),
+      hi = Math.min(1, Math.max(exact, ...ys) + 0.015),
+      Y = (t) => 302 - (276 * (t - lo)) / (hi - lo);
+    h.fillStyle = "#8090aa";
+    h.font = "19px system-ui";
+    for (let i = 0; i < 5; i++) {
+      let y = lo + (i * (hi - lo)) / 4;
+      h.fillText(y.toFixed(3), 4, Y(y) + 6);
+      h.fillRect(66, Y(y), 515, 1);
+    }
+    h.fillText("0", 64, 332);
+    h.fillText("Испытания", 258, 332);
+    h.fillText(n, 510, 332);
+    h.lineWidth = 3;
+    h.strokeStyle = "#ee9622";
+    h.setLineDash([9, 7]);
+    h.beginPath();
+    h.moveTo(66, Y(exact));
+    h.lineTo(581, Y(exact));
+    h.stroke();
+    h.setLineDash([]);
+    h.beginPath();
+    h.strokeStyle = "#5174f4";
+    for (let [x, y] of pts) h.lineTo(66 + (515 * x) / n, Y(y));
+    h.stroke();
+    out.textContent = `Попадания　${hits} / ${n} = ${fmt(r)}
+${title}　${fmt(exact)}　·　Расхождение　${fmt(Math.abs(r - exact))}
+Оценка стандартной ошибки √(p̂(1−p̂)/N) ≈ ${fmt(Math.sqrt((r * (1 - r)) / n))}. На квадрате показано ${Math.min(n, 8000)} точек.`;
+    out.className = "result";
+    $("charts").hidden = false;
+  } catch (e) {
+    out.textContent = e.message;
+    out.className = "result trap";
+    $("charts").hidden = true;
+  }
+}
+let delay;
+["N", "u", "expr", "known", "preset"].forEach(
+  (id) =>
+    ($(id).oninput = () => {
+      clearTimeout(delay);
+      if (id === "preset") $("u").value = [1 / 3, 0.6, 0.5, 0.25, 0.5, 0.5][$("preset").selectedIndex];
+      $("Nlabel").textContent = v("N").toLocaleString("ru");
+      delay = setTimeout(runMC, 90);
+    }),
+);
+$("u").step = "any";
+$("u").value = 1 / 3;
+runMC();
+const routes = [
+  [
+    "bank",
+    "Банк задач",
+    "167 задач по 10 темам. Выберите тему, решите задачу и сверьтесь с разбором.",
+    "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z",
+  ],
+  [
+    "train",
+    "Тренажёр",
+    "65 шаблонов со случайными данными и проверкой ответа.",
+    "M13 2 4 14h7l-1 8 10-13h-8z",
+  ],
+  [
+    "exam",
+    "Пробный тур",
+    "Десять тем, два часа и разбор каждого ответа.",
+    "M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 8v5l3 2M9 2h6",
+  ],
+  [
+    "calc",
+    "Калькулятор",
+    "Подставьте данные из условия. Формулы и результаты обновятся сразу.",
+    "M5 2h14v20H5z M8 6h8v3H8z M9 13h.5m5 0h.5 M9 17h.5m5 0h.5",
+  ],
+  [
+    "mc",
+    "Монте-Карло",
+    "Проверьте вероятность экспериментом и проследите, как меняется оценка.",
+    "M3 3v18h18M6 16l5-6 4 2 6-8",
+  ],
+  [
+    "theory",
+    "Теория",
+    "Формулы, графики и интерактивные примеры.",
+    "M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15",
+  ],
+  [
+    "python",
+    "Python",
+    "10 блоков кода для расчётов, визуализации и анализа данных.",
+    "M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18",
+  ],
+  [
+    "info",
+    "О материалах",
+    "Источники, обозначения и правила проверки.",
+    "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.5",
+  ],
+];
+$("nav").innerHTML = routes
+  .map(
+    ([id, n, , d], i) =>
+      (i === 0
+        ? '<div class="cap">Практика</div>'
+        : i === 3
+          ? '<div class="cap">Инструменты</div>'
+          : i === 5
+            ? '<div class="cap">Справочник</div>'
+            : "") +
+      `<a href="#${id}" onclick="$('nav').classList.remove('show')"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</a>`,
+  )
+  .join("");
+function route() {
+  let [id, n, s] = routes.find((x) => x[0] === location.hash.slice(1)) || routes[0];
+  all("main>section").forEach((x) => (x.hidden = x.id !== id));
+  all("nav a").forEach((x) => x.classList.toggle("on", x.hash === "#" + id));
+  $("title").textContent = n;
+  $("subtitle").textContent = s;
+  scrollTo(0, 0);
+}
+$("nav").addEventListener("click", (e) => {
+  let a = e.target.closest("a");
+  if (!a) return;
+  e.preventDefault();
+  if (a.hash !== location.hash) history.pushState(null, "", a.hash);
+  route();
+});
+window.onhashchange = route;
+window.onpopstate = route;
+route();
+window.addEventListener("load", () => requestAnimationFrame(() => scrollTo(0, 0)));
+</script>
+</body></html>
